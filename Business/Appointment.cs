@@ -430,6 +430,13 @@ namespace Business
                     false);
             }
 
+            if (Penalty.PatientHasAPenalty(PatientID))
+                return new OperationResult("Patient already has a penalty", "Invalid", false);
+
+            if (Penalty.PatientHasFreezePeriod(PatientID))
+                return new OperationResult("Patient has a freeze booking period try again later", "Not Allowed", false);
+
+
             if (AppointmentDate <= DateTime.Now)
                 return new OperationResult("Cannot add an appointment in the past", "Invalid", false);
 

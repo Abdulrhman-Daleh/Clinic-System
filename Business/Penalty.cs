@@ -1,6 +1,8 @@
 ﻿using AppEnums.cs;
+using Data_Access;
 using Data_Access.DTOs;
 using System;
+using System.Threading.Tasks;
 
 namespace Business
 {
@@ -8,7 +10,7 @@ namespace Business
     {
         public int PenaltyID { get; set; }
         public EnPenaltyStatuses PenaltyStatus { get; set; }
-        public int? AppointmentID { get; set; }
+        public int AppointmentID { get; set; }
         public Appointment Appointment { get; set; }
         public decimal PenaltyAmount { get; set; }
         public DateTime PenaltyWrittenDate { get; set; }
@@ -20,7 +22,7 @@ namespace Business
         {
             PenaltyID = -1;
             PenaltyStatus = 0;
-            AppointmentID = null;
+            AppointmentID = -1;
             PenaltyClosedDate = null;
         }
         public static PenaltyDto ToDTO(Penalty penalty)
@@ -39,6 +41,27 @@ namespace Business
                 PenaltyClosedDate = penalty.PenaltyClosedDate,
                 PenaltyDueDate = penalty.PenaltyDueDate
             };
+        }
+        private static async Task<Penalty> FromDto(PenaltyDto penalty)
+        {
+            if (penalty == null) return null;
+
+            Penalty pa = new Penalty
+            {
+                PenaltyID = penalty.PenaltyID,
+                AppointmentID = penalty.AppointmentID,
+                PenaltyAmount = penalty.PenaltyAmount,
+                PenaltyClosedDate = penalty.PenaltyClosedDate,
+                PolicyID = penalty.PolicyID,
+                PenaltyDueDate = penalty.PenaltyDueDate,
+                PenaltyStatus = penalty.PenaltyStatus,
+                PenaltyWrittenDate = penalty.PenaltyWrittenDate,
+            };
+
+            pa.Policy = await Policy.FindPolicyByID(pa.PolicyID);
+            pa.Appointment = await Appointment.FindAppointmentByID(pa.AppointmentID);
+
+            return pa;
         }
         public Penalty CreatePenalty(Policy policy, Appointment appointment, EnAppointmentStatuses currentStatus)
         {
@@ -70,6 +93,20 @@ namespace Business
             penalty.PenaltyStatus = EnPenaltyStatuses.Unpaid;
 
             return penalty;
+        }
+        public static bool PatientHasAPenalty(int patientId)
+        {
+            return PenaltyData.PatientHasAPenalty(patientId);
+        }
+        public static bool PatientHasFreezePeriod(int patientId)
+        {
+            return PenaltyData.PatientHasFreezePeriod(patientId);
+        }
+        public static async Task<Penalty> FindPenaltyById(int penaltyId)
+        {
+            PenaltyDto peDto = await PenaltyData.FindPenaltyById(penaltyId);
+
+            return await FromDto(peDto);
         }
     }
 }

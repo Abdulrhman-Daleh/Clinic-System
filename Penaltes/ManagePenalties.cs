@@ -1,7 +1,10 @@
-﻿using Business.ListingClasses;
+﻿using Business;
+using Business.ListingClasses;
 using ClinicSystem.Helpers;
+using ClinicSystem.Payment;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace ClinicSystem.Penaltes
@@ -9,10 +12,16 @@ namespace ClinicSystem.Penaltes
     public partial class ManagePenalties : FormsDefaultSettings
     {
         BindingList<PenaltyList> Penalties { get; set; }
+        private int appointmentId;
         private string FilterName { get; set; }
         public ManagePenalties()
         {
             InitializeComponent();
+        }
+        public ManagePenalties(int appointmentId)
+        {
+            InitializeComponent();
+            this.appointmentId = appointmentId;
         }
         private void cbFilterBy_KeyPress(object sender, KeyPressEventArgs e)
         {
@@ -27,7 +36,7 @@ namespace ClinicSystem.Penaltes
 
             ValidationHelper.SetApproperiteMaxLength(
                 txtFilter,
-                new List<string> { "PenaltyID", "AppointmentID" },
+                new List<string> { "PenaltyID" },
                 FilterName,
                 5, 50);
         }
@@ -67,6 +76,69 @@ namespace ClinicSystem.Penaltes
 
                 CommonOperations.LoadDataToDGV(dgvPenalties, temp, lblRecords);
             }
+        }
+        private void SetUp()
+        {
+            cbFilterBy.Items.AddRange(new string[] { "None", "PenaltyID", "Patient", "Status" });
+
+
+        }
+        private async Task LoadPenalties()
+        {
+            if (appointmentId <= 0)
+                Penalties = await PenaltyList.GetAllPenalties();
+            else
+            {
+                await findAppointmentCtrl1.LoadAppointmentInfo(appointmentId);
+                Penalties = await PenaltyList.GetAllPenaltiesByAppointmentID(appointmentId);
+            }
+
+            CommonOperations.LoadDataToDGV(dgvPenalties, Penalties, lblRecords);
+            cbFilterBy.SelectedIndex = 0;
+        }
+        private async void ManagePenalties_Load(object sender, System.EventArgs e)
+        {
+            SetUp();
+            findAppointmentCtrl1.OnFind += ReciveAppointmentInfo;
+            await LoadPenalties();
+        }
+
+        private async void ReciveAppointmentInfo(Appointment appointment)
+        {
+            if (ValidationHelper.IsEmptyOrNull(appointment))
+                return;
+
+            this.appointmentId = appointment.AppointmentID;
+            await LoadPenalties();
+        }
+
+        private void payPenaltyToolStripMenuItem_Click(object sender, System.EventArgs e)
+        {
+            int penaltyId = (int)dgvPenalties.CurrentRow.Cells[0].Value;
+
+            AddNewPayment payPenalty = new AddNewPayment(null, penaltyId, AddNewPayment.EnAddMode.AddImmediately);
+            payPenalty.OnSave += RefreshDgv;
+            payPenalty.ShowDialog();
+        }
+
+        private async void RefreshDgv(Business.Payment payment)
+        {
+            PenaltyList penalty = await PenaltyList.FindPenaltyListByID(payment.PenaltyID ?? -1);
+
+            if (ValidationHelper.IsEmptyOrNull(penalty, "Penalty is not found"))
+                return;
+
+            int targetIndex = CommonOperations.FindTargetIndexOfObj(Penalties, "PenaltyID", penalty.PenaltyID);
+            CommonOperations.UpdateAfterAdding(Penalties, penalty, targetIndex);
+            lblRecords.Text = $"{dgvPenalties.Rows.Count} records";
+        }
+
+        private void viewPaymentToolStripMenuItem_Click(object sender, System.EventArgs e)
+        {
+            int penaltyId = (int)dgvPenalties.CurrentRow.Cells[0].Value;
+
+            ViewPenalty viewPenalty = new ViewPenalty(penaltyId);
+            viewPenalty.ShowDialog();
         }
     }
 }

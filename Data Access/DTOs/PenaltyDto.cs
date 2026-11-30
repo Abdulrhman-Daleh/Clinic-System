@@ -7,7 +7,7 @@ namespace Data_Access.DTOs
     {
         public int PenaltyID { get; set; }
         public EnPenaltyStatuses PenaltyStatus { get; set; }
-        public int? AppointmentID { get; set; }
+        public int AppointmentID { get; set; }
         public decimal PenaltyAmount { get; set; }
         public DateTime PenaltyWrittenDate { get; set; }
         public int PolicyID { get; set; }

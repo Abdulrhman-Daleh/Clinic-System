@@ -57,7 +57,7 @@ namespace Data_Access
                 new SqlParameter("@PenaltyId", SqlDbType.Int) {Value = paymentDto.PenaltyID ?? (object)DBNull.Value },
                 new SqlParameter("@ProccessById", SqlDbType.Int) {Value = paymentDto.ProccessByID },
                 new SqlParameter("@PaymentAmount", SqlDbType.Decimal) {Value = paymentDto.PaymentAmount },
-                new SqlParameter("@penaltyAppointmentId", SqlDbType.Int) {Value = penalty.AppointmentID ?? (object)DBNull.Value },
+                new SqlParameter("@penaltyAppointmentId", SqlDbType.Int) {Value = penalty.AppointmentID  },
                 new SqlParameter("@PenaltyStatusID", SqlDbType.Int) {Value = penalty.PenaltyStatus },
                 new SqlParameter("@PenaltyAmount", SqlDbType.Decimal) {Value = penalty.PenaltyAmount },
                 new SqlParameter("@PolicyID", SqlDbType.Int) {Value = penalty.PolicyID <= 0 ? (object)DBNull.Value : penalty.PolicyID },

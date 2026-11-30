@@ -26,14 +26,27 @@ namespace Business.ListingClasses
                 Status = penalty.Status
             };
         }
-        public async static Task<BindingList<PenaltyList>> GetAllPenalties(int patientId)
+        public async static Task<BindingList<PenaltyList>> GetAllPenalties()
         {
             BindingList<PenaltyList> penalties = new BindingList<PenaltyList>();
 
-            foreach (PenaltyListDto penaltyDto in await PenaltyData.GetAllPenalties(patientId))
+            foreach (PenaltyListDto penaltyDto in await PenaltyData.GetAllPenalties())
                 penalties.Add(FromDto(penaltyDto));
 
             return penalties;
+        }
+        public async static Task<BindingList<PenaltyList>> GetAllPenaltiesByAppointmentID(int appointmentId)
+        {
+            BindingList<PenaltyList> penalties = new BindingList<PenaltyList>();
+
+            foreach (PenaltyListDto penaltyDto in await PenaltyData.GetAllPenaltiesByAppointmentID(appointmentId))
+                penalties.Add(FromDto(penaltyDto));
+
+            return penalties;
+        }
+        public static async Task<PenaltyList> FindPenaltyListByID(int penaltyId)
+        {
+            return FromDto(await PenaltyData.FindPenaltyListByID(penaltyId));
         }
     }
 }

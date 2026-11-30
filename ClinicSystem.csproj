@@ -341,11 +341,23 @@
     <Compile Include="Payment\ViewPayment.Designer.cs">
       <DependentUpon>ViewPayment.cs</DependentUpon>
     </Compile>
+    <Compile Include="Penaltes\Controls\ViewPenaltyCtrl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Penaltes\Controls\ViewPenaltyCtrl.Designer.cs">
+      <DependentUpon>ViewPenaltyCtrl.cs</DependentUpon>
+    </Compile>
     <Compile Include="Penaltes\ManagePenalties.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Penaltes\ManagePenalties.Designer.cs">
       <DependentUpon>ManagePenalties.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Penaltes\ViewPenalty.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Penaltes\ViewPenalty.Designer.cs">
+      <DependentUpon>ViewPenalty.cs</DependentUpon>
     </Compile>
     <Compile Include="People\AddPersonContacts.cs">
       <SubType>Form</SubType>
@@ -614,8 +626,14 @@
     <EmbeddedResource Include="Payment\ViewPayment.resx">
       <DependentUpon>ViewPayment.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Penaltes\Controls\ViewPenaltyCtrl.resx">
+      <DependentUpon>ViewPenaltyCtrl.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Penaltes\ManagePenalties.resx">
       <DependentUpon>ManagePenalties.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Penaltes\ViewPenalty.resx">
+      <DependentUpon>ViewPenalty.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="People\AddPersonContacts.resx">
       <DependentUpon>AddPersonContacts.cs</DependentUpon>

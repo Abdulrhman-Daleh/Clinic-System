@@ -28,7 +28,11 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             this.dgvPenalties = new System.Windows.Forms.DataGridView();
+            this.cmsPenalties = new System.Windows.Forms.ContextMenuStrip(this.components);
+            this.viewPaymentToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.payPenaltyToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.label1 = new System.Windows.Forms.Label();
             this.cbFilterBy = new System.Windows.Forms.ComboBox();
             this.lblTitle = new System.Windows.Forms.Label();
@@ -37,7 +41,9 @@
             this.lblRecords = new System.Windows.Forms.Label();
             this.txtFilter = new System.Windows.Forms.TextBox();
             this.pbModeImage = new System.Windows.Forms.PictureBox();
+            this.findAppointmentCtrl1 = new ClinicSystem.Appointments.Controls.FindAppointmentCtrl();
             ((System.ComponentModel.ISupportInitialize)(this.dgvPenalties)).BeginInit();
+            this.cmsPenalties.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pbModeImage)).BeginInit();
             this.SuspendLayout();
             // 
@@ -48,6 +54,7 @@
             this.dgvPenalties.AllowUserToOrderColumns = true;
             this.dgvPenalties.BackgroundColor = System.Drawing.Color.White;
             this.dgvPenalties.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvPenalties.ContextMenuStrip = this.cmsPenalties;
             this.dgvPenalties.Location = new System.Drawing.Point(12, 117);
             this.dgvPenalties.Name = "dgvPenalties";
             this.dgvPenalties.ReadOnly = true;
@@ -55,6 +62,33 @@
             this.dgvPenalties.RowTemplate.Height = 24;
             this.dgvPenalties.Size = new System.Drawing.Size(787, 347);
             this.dgvPenalties.TabIndex = 42;
+            // 
+            // cmsPenalties
+            // 
+            this.cmsPenalties.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cmsPenalties.ImageScalingSize = new System.Drawing.Size(20, 20);
+            this.cmsPenalties.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.viewPaymentToolStripMenuItem,
+            this.payPenaltyToolStripMenuItem});
+            this.cmsPenalties.Name = "cmsPeople";
+            this.cmsPenalties.RenderMode = System.Windows.Forms.ToolStripRenderMode.Professional;
+            this.cmsPenalties.Size = new System.Drawing.Size(223, 80);
+            // 
+            // viewPaymentToolStripMenuItem
+            // 
+            this.viewPaymentToolStripMenuItem.Image = global::ClinicSystem.Properties.Resources.money_32;
+            this.viewPaymentToolStripMenuItem.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
+            this.viewPaymentToolStripMenuItem.Name = "viewPaymentToolStripMenuItem";
+            this.viewPaymentToolStripMenuItem.Size = new System.Drawing.Size(222, 38);
+            this.viewPaymentToolStripMenuItem.Text = "View Penalty";
+            this.viewPaymentToolStripMenuItem.Click += new System.EventHandler(this.viewPaymentToolStripMenuItem_Click);
+            // 
+            // payPenaltyToolStripMenuItem
+            // 
+            this.payPenaltyToolStripMenuItem.Name = "payPenaltyToolStripMenuItem";
+            this.payPenaltyToolStripMenuItem.Size = new System.Drawing.Size(222, 38);
+            this.payPenaltyToolStripMenuItem.Text = "Pay Penalty";
+            this.payPenaltyToolStripMenuItem.Click += new System.EventHandler(this.payPenaltyToolStripMenuItem_Click);
             // 
             // label1
             // 
@@ -138,11 +172,21 @@
             this.pbModeImage.TabIndex = 37;
             this.pbModeImage.TabStop = false;
             // 
+            // findAppointmentCtrl1
+            // 
+            this.findAppointmentCtrl1.AllowFind = true;
+            this.findAppointmentCtrl1.Font = new System.Drawing.Font("Microsoft Sans Serif", 20F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.findAppointmentCtrl1.Location = new System.Drawing.Point(805, 11);
+            this.findAppointmentCtrl1.Name = "findAppointmentCtrl1";
+            this.findAppointmentCtrl1.Size = new System.Drawing.Size(631, 666);
+            this.findAppointmentCtrl1.TabIndex = 46;
+            // 
             // ManagePenalties
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(12F, 25F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(816, 544);
+            this.ClientSize = new System.Drawing.Size(1444, 680);
+            this.Controls.Add(this.findAppointmentCtrl1);
             this.Controls.Add(this.dgvPenalties);
             this.Controls.Add(this.label1);
             this.Controls.Add(this.cbFilterBy);
@@ -154,7 +198,9 @@
             this.Controls.Add(this.txtFilter);
             this.Name = "ManagePenalties";
             this.Text = "Manage Penalties";
+            this.Load += new System.EventHandler(this.ManagePenalties_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dgvPenalties)).EndInit();
+            this.cmsPenalties.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.pbModeImage)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
@@ -172,5 +218,9 @@
         private System.Windows.Forms.Label lblRecords;
         private System.Windows.Forms.TextBox txtFilter;
         private System.Windows.Forms.PictureBox pbModeImage;
+        private System.Windows.Forms.ContextMenuStrip cmsPenalties;
+        private System.Windows.Forms.ToolStripMenuItem viewPaymentToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem payPenaltyToolStripMenuItem;
+        private Appointments.Controls.FindAppointmentCtrl findAppointmentCtrl1;
     }
 }
