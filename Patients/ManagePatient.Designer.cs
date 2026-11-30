@@ -74,7 +74,7 @@
             this.viewPatientToolStripMenuItem});
             this.cmsPatient.Name = "cmsPeople";
             this.cmsPatient.RenderMode = System.Windows.Forms.ToolStripRenderMode.Professional;
-            this.cmsPatient.Size = new System.Drawing.Size(262, 80);
+            this.cmsPatient.Size = new System.Drawing.Size(262, 108);
             this.cmsPatient.Opening += new System.ComponentModel.CancelEventHandler(this.cmsPatient_Opening);
             // 
             // addNewPatientToolStripMenuItem
