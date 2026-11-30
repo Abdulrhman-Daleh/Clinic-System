@@ -2,6 +2,7 @@
 using ClinicSystem.Helpers;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace ClinicSystem.Payment
@@ -9,12 +10,19 @@ namespace ClinicSystem.Payment
     public partial class ManagePayments : FormsDefaultSettings
     {
         BindingList<PaymentList> payments = new BindingList<PaymentList>();
+        private int appointmentId;
         private string FilterName { get; set; }
         public ManagePayments()
         {
             InitializeComponent();
+            appointmentId = -1;
         }
-        private void cbFilterBy_KeyPress(object sender, System.Windows.Forms.KeyPressEventArgs e) => ValidationHelper.LockComboBox(e);
+        public ManagePayments(int appointemtnId)
+        {
+            InitializeComponent();
+            this.appointmentId = appointemtnId;
+        }
+        private void cbFilterBy_KeyPress(object sender, KeyPressEventArgs e) => ValidationHelper.LockComboBox(e);
         private void SetToolTipControlStatus(bool status)
         {
             viewPaymentToolStripMenuItem.Enabled = status;
@@ -29,8 +37,26 @@ namespace ClinicSystem.Payment
             cbFilterBy.Items.AddRange(new object[]
             { "None", "PaymentID", "AppointmentID","Patient", "Doctor" });
 
-            payments = await PaymentList.GetPaymentLists();
+            await LoadPaymentsToDGV();
+
+            findAppointmentCtrl1.OnFind += ReciveAppointmentInfo;
+
             cbFilterBy.SelectedIndex = 0;
+        }
+        private async void ReciveAppointmentInfo(Appointment appointment)
+        {
+            if (ValidationHelper.IsEmptyOrNull(appointment))
+                return;
+
+            this.appointmentId = appointment.AppointmentID;
+            await LoadPaymentsToDGV();
+        }
+        private async Task LoadPaymentsToDGV()
+        {
+            if (appointmentId <= 0)
+                payments = await PaymentList.GetPaymentLists();
+            else
+                payments = await PaymentList.GetPaymentListByAppointmentId(appointmentId);
         }
         private void cbFilterBy_SelectedIndexChanged(object sender, System.EventArgs e)
         {
@@ -41,7 +67,7 @@ namespace ClinicSystem.Payment
 
             CommonOperations.HandleSwitchingFilter(cbFilterBy, null, txtFilter, dgvPayments, payments, lblRecords, null);
         }
-        private void txtFilter_KeyPress(object sender, System.Windows.Forms.KeyPressEventArgs e)
+        private void txtFilter_KeyPress(object sender, KeyPressEventArgs e)
         {
             if (FilterName == "PaymentID" || FilterName == "AppointmentID")
                 ValidationHelper.HandleInputType(e, true, false);

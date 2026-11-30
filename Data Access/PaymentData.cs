@@ -76,6 +76,31 @@ namespace Data_Access
 
             return await DataAccessHelper.ExecuteObjectList(query, null, PaymentListMapper);
         }
+        public static async Task<BindingList<PaymentListDto>> GetAllPaymentsByAppointmentId(int appointmentId)
+        {
+            string query = @"
+            select PaymentID,
+                   concat(patientPerson.Firstname, ' ', patientPerson.Lastname) as Patient,
+                   concat(doctorPerson.Firstname, ' ', doctorPerson.Lastname) as Doctor,
+                   appo.AppointmentID,
+                   pay.PaymentAmount,
+                   concat(RecordBy.Firstname, ' ', RecordBy.Lastname) as ProceedBy,
+                   count(*) over (partition by pay.AppointmentID) as TotalPayments
+            From Payments as pay
+            inner join Appointments as appo on appo.AppointmentID = pay.AppointmentID
+            inner join Patients as p on p.PatientID = appo.PatientID
+            inner join Staff as s on s.StaffID = appo.StaffID
+            inner join People as patientPerson on patientPerson.PersonID = p.PersonID
+            inner join People as doctorPerson on doctorPerson.PersonID = s.PersonID
+            inner join People as RecordBy on RecordBy.PersonID = pay.ProccessByID where appo.AppointmentID = @AppointmentId";
+
+            List<SqlParameter> parameters = new List<SqlParameter>()
+            {
+                new SqlParameter("@AppointmentId", SqlDbType.Int) {Value =  appointmentId}
+            };
+
+            return await DataAccessHelper.ExecuteObjectList(query, parameters, PaymentListMapper);
+        }
         private static PaymentDto PaymentMapper(SqlDataReader reader)
         {
             try
@@ -109,6 +134,5 @@ namespace Data_Access
 
             return await DataAccessHelper.ExecuteOneObject(query, parameters, PaymentMapper);
         }
-
     }
 }

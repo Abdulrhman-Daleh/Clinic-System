@@ -40,6 +40,7 @@
             this.lblRecords = new System.Windows.Forms.Label();
             this.pbModeImage = new System.Windows.Forms.PictureBox();
             this.txtFilter = new System.Windows.Forms.TextBox();
+            this.findAppointmentCtrl1 = new ClinicSystem.Appointments.Controls.FindAppointmentCtrl();
             ((System.ComponentModel.ISupportInitialize)(this.dgvPayments)).BeginInit();
             this.cmsPayments.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pbModeImage)).BeginInit();
@@ -162,11 +163,21 @@
             this.txtFilter.KeyDown += new System.Windows.Forms.KeyEventHandler(this.txtFilter_KeyDown);
             this.txtFilter.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.txtFilter_KeyPress);
             // 
+            // findAppointmentCtrl1
+            // 
+            this.findAppointmentCtrl1.AllowFind = true;
+            this.findAppointmentCtrl1.Font = new System.Drawing.Font("Microsoft Sans Serif", 20F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.findAppointmentCtrl1.Location = new System.Drawing.Point(805, 18);
+            this.findAppointmentCtrl1.Name = "findAppointmentCtrl1";
+            this.findAppointmentCtrl1.Size = new System.Drawing.Size(631, 666);
+            this.findAppointmentCtrl1.TabIndex = 45;
+            // 
             // ManagePayments
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(12F, 25F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(814, 545);
+            this.ClientSize = new System.Drawing.Size(1452, 686);
+            this.Controls.Add(this.findAppointmentCtrl1);
             this.Controls.Add(this.dgvPayments);
             this.Controls.Add(this.label1);
             this.Controls.Add(this.cbFilterBy);
@@ -200,5 +211,6 @@
         private System.Windows.Forms.PictureBox pbModeImage;
         private System.Windows.Forms.TextBox txtFilter;
         private System.Windows.Forms.ToolStripMenuItem viewPaymentToolStripMenuItem;
+        private Appointments.Controls.FindAppointmentCtrl findAppointmentCtrl1;
     }
 }

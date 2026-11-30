@@ -9,6 +9,7 @@ using ClinicSystem.MedicalRecord;
 using ClinicSystem.Medicine;
 using ClinicSystem.Patients;
 using ClinicSystem.Payment;
+using ClinicSystem.Penaltes;
 using ClinicSystem.People;
 using ClinicSystem.People.Controls;
 using ClinicSystem.Policies;
@@ -243,6 +244,9 @@ namespace ClinicSystem
         {
             if (!ValidationHelper.CheckAccess(EnRole.Receptionist, EnRole.Owner))
                 return;
+
+            ManagePenalties managePenalties = new ManagePenalties();
+            managePenalties.ShowDialog();
         }
     }
 }

@@ -209,6 +209,7 @@
             this.lnkPenalty.Name = "lnkPenalty";
             this.lnkPenalty.Size = new System.Drawing.Size(0, 25);
             this.lnkPenalty.TabIndex = 99;
+            this.lnkPenalty.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.lnkPenalty_LinkClicked);
             // 
             // lnkPayment
             // 
@@ -218,6 +219,7 @@
             this.lnkPayment.Name = "lnkPayment";
             this.lnkPayment.Size = new System.Drawing.Size(0, 25);
             this.lnkPayment.TabIndex = 98;
+            this.lnkPayment.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.lnkPayment_LinkClicked);
             // 
             // lnkReferral
             // 

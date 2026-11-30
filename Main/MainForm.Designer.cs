@@ -52,6 +52,7 @@
             this.viewAppointmentToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.myLabQueueToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.billingToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.viewPaymentsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.administrationToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.policiesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.insurancesToolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
@@ -60,7 +61,6 @@
             this.viewCurrentRecordToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.viewCurrentRecordStaffToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
-            this.viewPaymentsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.managePenaltiesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.MSOperations.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
@@ -313,6 +313,15 @@
             this.billingToolStripMenuItem.Size = new System.Drawing.Size(151, 68);
             this.billingToolStripMenuItem.Text = "Billing";
             // 
+            // viewPaymentsToolStripMenuItem
+            // 
+            this.viewPaymentsToolStripMenuItem.Image = global::ClinicSystem.Properties.Resources.money_bag_32;
+            this.viewPaymentsToolStripMenuItem.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
+            this.viewPaymentsToolStripMenuItem.Name = "viewPaymentsToolStripMenuItem";
+            this.viewPaymentsToolStripMenuItem.Size = new System.Drawing.Size(254, 38);
+            this.viewPaymentsToolStripMenuItem.Text = "View Payments";
+            this.viewPaymentsToolStripMenuItem.Click += new System.EventHandler(this.viewPaymentsToolStripMenuItem_Click);
+            // 
             // administrationToolStripMenuItem
             // 
             this.administrationToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
@@ -391,15 +400,6 @@
             this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             this.pictureBox1.TabIndex = 1;
             this.pictureBox1.TabStop = false;
-            // 
-            // viewPaymentsToolStripMenuItem
-            // 
-            this.viewPaymentsToolStripMenuItem.Image = global::ClinicSystem.Properties.Resources.money_bag_32;
-            this.viewPaymentsToolStripMenuItem.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
-            this.viewPaymentsToolStripMenuItem.Name = "viewPaymentsToolStripMenuItem";
-            this.viewPaymentsToolStripMenuItem.Size = new System.Drawing.Size(277, 38);
-            this.viewPaymentsToolStripMenuItem.Text = "View Payments";
-            this.viewPaymentsToolStripMenuItem.Click += new System.EventHandler(this.viewPaymentsToolStripMenuItem_Click);
             // 
             // managePenaltiesToolStripMenuItem
             // 

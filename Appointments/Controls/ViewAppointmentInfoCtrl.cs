@@ -5,6 +5,8 @@ using ClinicSystem.Appointments.SOAPNotes;
 using ClinicSystem.Helpers;
 using ClinicSystem.LabOrderTest;
 using ClinicSystem.Medicine.Prescription;
+using ClinicSystem.Payment;
+using ClinicSystem.Penaltes;
 using ClinicSystem.Referral;
 using System.Collections.Generic;
 using System.Linq;
@@ -20,12 +22,9 @@ namespace ClinicSystem.Appointments.Controls
             InitializeComponent();
             SetDefaultForm();
         }
-
         private Appointment Appointment { get; set; }
         public Appointment CurrentAppointment => Appointment;
-
         private static HashSet<Form> activeForms = new HashSet<Form>();
-
         private void SetDefaultForm()
         {
             CommonOperations.SetUpDefaultControlsValue(new List<Control>()
@@ -33,7 +32,6 @@ namespace ClinicSystem.Appointments.Controls
                 lblType, lblTypeTitle, lblStatus, lnkSOAPNote, lnkReferral, lnkPrescription, lnkPenalty, lnkPayment, lblPatientId, lnkLabTest, lblDoctor, lblDate, lblFrozen
             }, "Not Set");
         }
-
         public async Task LoadUpAppointmentInfo(int appointmentId)
         {
             Appointment = await Appointment.FindAppointmentByID(appointmentId);
@@ -44,6 +42,8 @@ namespace ClinicSystem.Appointments.Controls
                 {
                     lblType, lblTypeTitle, lblStatus, lnkSOAPNote, lnkReferral, lnkPrescription, lnkPenalty, lnkPayment, lblPatientId, lnkLabTest, lblDoctor, lblDate, lblFrozen
                 }, "Not Set");
+
+                MessageBox.Show("Appointment is not found", "Invalid", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
@@ -98,13 +98,11 @@ namespace ClinicSystem.Appointments.Controls
             else
                 SetLinkValues(lnkPayment, "None", false);
         }
-
         private void SetLinkValues(LinkLabel link, string linkValue, bool status)
         {
             link.Enabled = status;
             link.Text = linkValue;
         }
-
         private void lnkSOAPNote_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
             if (!ValidationHelper.CheckAccess(EnRole.Doctor))
@@ -126,7 +124,6 @@ namespace ClinicSystem.Appointments.Controls
             viewNote.ShowDialog();
             activeForms.Remove(viewNote);
         }
-
         private void lnkPrescription_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
             if (!ValidationHelper.CheckAccess(EnRole.Doctor))
@@ -148,7 +145,6 @@ namespace ClinicSystem.Appointments.Controls
             viewPrescription.ShowDialog();
             activeForms.Remove(viewPrescription);
         }
-
         private void lnkLabTest_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
             if (!ValidationHelper.CheckAccess(EnRole.Doctor, EnRole.Nurse))
@@ -170,7 +166,6 @@ namespace ClinicSystem.Appointments.Controls
             manageTests.ShowDialog();
             activeForms.Remove(manageTests);
         }
-
         private void lnkReferral_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
             if (!ValidationHelper.CheckAccess(EnRole.Doctor))
@@ -190,6 +185,47 @@ namespace ClinicSystem.Appointments.Controls
 
             viewReferral.ShowDialog();
             activeForms.Remove(viewReferral);
+        }
+        private void lnkPayment_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            if (!ValidationHelper.CheckAccess(EnRole.Owner, EnRole.Receptionist))
+                return;
+
+            if (Appointment == null)
+                return;
+
+            ManagePayments payments = new ManagePayments(Appointment.AppointmentID);
+
+            if (activeForms.Where(x => x.Text == payments.Text).Count() > 0)
+            {
+                MessageBox.Show("Form is already open", "Not Allowed", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+            else
+                activeForms.Add(payments);
+
+            payments.ShowDialog();
+            activeForms.Remove(payments);
+        }
+        private void lnkPenalty_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            if (!ValidationHelper.CheckAccess(EnRole.Owner, EnRole.Receptionist))
+                return;
+
+            if (Appointment == null) return;
+
+            ManagePenalties managePenalties = new ManagePenalties(Appointment.AppointmentID);
+
+            if (activeForms.Where(x => x.Text == managePenalties.Text).Count() > 0)
+            {
+                MessageBox.Show("Form is already open", "Not Allowed", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+            else
+                activeForms.Add(managePenalties);
+
+            managePenalties.ShowDialog();
+            activeForms.Remove(managePenalties);
         }
     }
 }

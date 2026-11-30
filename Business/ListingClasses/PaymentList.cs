@@ -14,7 +14,6 @@ namespace Business
         public decimal Amount { get; set; }
         public string ProceedBy { get; set; }
         public int TotalPayments { get; set; }
-
         private static PaymentList FromDto(PaymentListDto paymentDto)
         {
             if (paymentDto == null) { return null; }
@@ -30,12 +29,20 @@ namespace Business
                 TotalPayments = paymentDto.TotalPayments
             };
         }
-
         public static async Task<BindingList<PaymentList>> GetPaymentLists()
         {
             BindingList<PaymentList> payments = new BindingList<PaymentList>();
 
             foreach (var dto in await PaymentData.GetAllPayments())
+                payments.Add(FromDto(dto));
+
+            return payments;
+        }
+        public static async Task<BindingList<PaymentList>> GetPaymentListByAppointmentId(int appointmentId)
+        {
+            BindingList<PaymentList> payments = new BindingList<PaymentList>();
+
+            foreach (var dto in await PaymentData.GetAllPaymentsByAppointmentId(appointmentId))
                 payments.Add(FromDto(dto));
 
             return payments;
