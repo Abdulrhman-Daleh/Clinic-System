@@ -20,7 +20,6 @@ namespace ClinicSystem.Appointments
         private Business.Insurance Insurance { get; set; }
 
         private readonly int _appointmentId;
-
         public PerformAppointment(int appointmentId)
         {
             InitializeComponent();
@@ -38,7 +37,6 @@ namespace ClinicSystem.Appointments
 
         public delegate void SendAppointmentInfo(Appointment appointment);
         public event SendAppointmentInfo OnSave;
-
         private async void PerformAppointment_Load(object sender, System.EventArgs e)
         {
             if (!ValidationHelper.CheckAccess(EnRole.Doctor))
@@ -50,7 +48,6 @@ namespace ClinicSystem.Appointments
             Appointment = await Appointment.FindAppointmentByID(_appointmentId);
             SetUpForm();
         }
-
         private async void SetUpForm()
         {
             if (ValidationHelper.IsEmptyOrNull(Appointment))
@@ -94,7 +91,6 @@ namespace ClinicSystem.Appointments
             SetUpMedicalRecord();
             SetUpInsurance();
         }
-
         private void SetUpMedicalRecord()
         {
             if (ValidationHelper.IsEmptyOrNull(MedicalRecord))
@@ -116,7 +112,6 @@ namespace ClinicSystem.Appointments
             lblCurrentMedication.Text = $"Current medication - {CurrentMedication}";
             lblMedicalRecord.Text = $"Medical record - {MedicalRecord.MedicalNumber} . {Appointment.AppointmentTypes}";
         }
-
         private void SetUpInsurance()
         {
             if (ValidationHelper.IsEmptyOrNull(Insurance))
@@ -140,7 +135,6 @@ namespace ClinicSystem.Appointments
                 lnkViewInsurance.Enabled = false;
             }
         }
-
         private void lnkViewMedicalRecord_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
             if (!ValidationHelper.CheckAccess(EnRole.Doctor))
@@ -152,7 +146,6 @@ namespace ClinicSystem.Appointments
             ViewMedicalRecord medicalRecord = new ViewMedicalRecord(MedicalRecord.MedicalRecordID);
             medicalRecord.ShowDialog();
         }
-
         private void lnkViewInsurance_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
             if (!ValidationHelper.CheckAccess(EnRole.Doctor))
@@ -164,9 +157,7 @@ namespace ClinicSystem.Appointments
             ViewInsuranceInfo viewInsurance = new ViewInsuranceInfo(Insurance.InsuranceID);
             viewInsurance.ShowDialog();
         }
-
         private void BtnCancel_Click(object sender, System.EventArgs e) => Close();
-
         private void lnkSOAPNote_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
             if (!ValidationHelper.CheckAccess(EnRole.Doctor))
@@ -179,9 +170,7 @@ namespace ClinicSystem.Appointments
             writeSOAP.OnSave += ReciveNotifyOnNoteSave;
             writeSOAP.ShowDialog();
         }
-
         private void ReciveNotifyOnNoteSave() => lnkSOAPNote.Enabled = false;
-
         private async void btnSave_Click(object sender, System.EventArgs e)
         {
             if (!ValidationHelper.CheckAccess(EnRole.Doctor))
@@ -202,7 +191,6 @@ namespace ClinicSystem.Appointments
             btnSave.Enabled = false;
             OnSave?.Invoke(Appointment);
         }
-
         private void lnkPrescribe_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
             if (!ValidationHelper.CheckAccess(EnRole.Doctor))
@@ -215,9 +203,7 @@ namespace ClinicSystem.Appointments
             prescribe.OnSave += ReciveNotifyOnPrescriptionAdd;
             prescribe.ShowDialog();
         }
-
         private void ReciveNotifyOnPrescriptionAdd() => lnkPrescribe.Enabled = false;
-
         private void lnkOrderTests_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
             if (!ValidationHelper.CheckAccess(EnRole.Doctor))
@@ -229,16 +215,13 @@ namespace ClinicSystem.Appointments
             AddUpdateLabTest addLabTest = new AddUpdateLabTest(Appointment.AppointmentID);
             addLabTest.ShowDialog();
         }
-
         private void lnkRefer_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
             AddUpdateReferral addRef = new AddUpdateReferral(Appointment.AppointmentID, EnMode.Add);
             addRef.OnSave += ReciveRefInfo;
             addRef.ShowDialog();
         }
-
         private void ReciveRefInfo(Business.Referral refInfo) => lnkRefer.Enabled = false;
-
         private void lnkPayment_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
             AddNewPayment addPayment = new AddNewPayment(Appointment.AppointmentID, null, AddNewPayment.EnAddMode.ReturnDtaft);

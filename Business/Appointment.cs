@@ -93,8 +93,12 @@ namespace Business
         }
         private bool UpdateAppointment(Payment paymentInfo, Policy policy, EnAppointmentStatuses statusBeforeSave = 0)
         {
-            return AppointmentData.UpdateAppointment(ToDto(this), Payment.ToDTO(paymentInfo), Penalty.ToDTO(GetPenaltyToAppointment(policy,
-                this, statusBeforeSave))) > 0;
+            AppointmentDto appointmentDto = ToDto(this);
+            PaymentDto payment = Payment.ToDTO(paymentInfo);
+            PenaltyDto penalty = Penalty.ToDTO(GetPenaltyToAppointment(policy,
+                this, statusBeforeSave));
+
+            return AppointmentData.UpdateAppointment(appointmentDto, payment, penalty) > 0;
         }
         private async Task<OperationResult> CheckSaveAccess()
         {
@@ -228,6 +232,7 @@ namespace Business
             }
             else
             {
+
                 result = IsAppointmentValidToSave();
             }
 

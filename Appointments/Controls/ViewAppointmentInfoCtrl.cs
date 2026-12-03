@@ -25,12 +25,20 @@ namespace ClinicSystem.Appointments.Controls
         private Appointment Appointment { get; set; }
         public Appointment CurrentAppointment => Appointment;
         private static HashSet<Form> activeForms = new HashSet<Form>();
+        private const string DefaultLinkValue = "Not Set";
         private void SetDefaultForm()
         {
             CommonOperations.SetUpDefaultControlsValue(new List<Control>()
             {
                 lblType, lblTypeTitle, lblStatus, lnkSOAPNote, lnkReferral, lnkPrescription, lnkPenalty, lnkPayment, lblPatientId, lnkLabTest, lblDoctor, lblDate, lblFrozen
-            }, "Not Set");
+            }, DefaultLinkValue);
+
+            lnkSOAPNote.Enabled = false;
+            lnkReferral.Enabled = false;
+            lnkPrescription.Enabled = false;
+            lnkPenalty.Enabled = false;
+            lnkPayment.Enabled = false;
+            lnkLabTest.Enabled = false;
         }
         public async Task LoadUpAppointmentInfo(int appointmentId)
         {
@@ -38,11 +46,7 @@ namespace ClinicSystem.Appointments.Controls
 
             if (ValidationHelper.IsEmptyOrNull(Appointment))
             {
-                CommonOperations.SetUpDefaultControlsValue(new List<Control>()
-                {
-                    lblType, lblTypeTitle, lblStatus, lnkSOAPNote, lnkReferral, lnkPrescription, lnkPenalty, lnkPayment, lblPatientId, lnkLabTest, lblDoctor, lblDate, lblFrozen
-                }, "Not Set");
-
+                SetDefaultForm();
                 MessageBox.Show("Appointment is not found", "Invalid", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
@@ -57,6 +61,8 @@ namespace ClinicSystem.Appointments.Controls
             lblStatus.Text = Appointment.AppointmentStatuses.ToString();
             lblTypeTitle.Text = $"[{Appointment.AppointmentTypes}]";
 
+            bool isFrozenStatus = Appointment.Patient.IsFrozen ?? false;
+            string isFrozenText = isFrozenStatus ? "" : "";
 
             if (Appointment.Patient.IsFrozen ?? false)
                 lblFrozen.Text = "Frozen until " + Appointment.Patient.EndOfBookingFreeze;
