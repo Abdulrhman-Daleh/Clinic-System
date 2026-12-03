@@ -68,7 +68,7 @@ namespace ClinicSystem.Payment
                 return;
             }
 
-            if (!ValidationHelper.CheckAccess(EnRole.Receptionist, EnRole.Doctor))
+            if (!ValidationHelper.CheckAccess(EnRole.Receptionist, EnRole.Owner))
                 return;
 
             CollectData();
