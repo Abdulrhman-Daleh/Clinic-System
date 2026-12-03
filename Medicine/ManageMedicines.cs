@@ -130,7 +130,7 @@ namespace ClinicSystem.Medicine
             if (ValidationHelper.IsDgvEmptyOrNull(dgvMedicines))
                 return;
 
-            int medicineID = (int)dgvMedicines.CurrentRow.Cells[0].Value;
+            int medicineID = (int)dgvMedicines.CurrentRow.Cells["MedicineID"].Value;
 
             AddUpdateMedicine updateMedicine =
                 new AddUpdateMedicine(medicineID);

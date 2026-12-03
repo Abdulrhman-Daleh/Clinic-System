@@ -127,7 +127,7 @@ namespace ClinicSystem.Appointments
             if (ValidationHelper.IsDgvEmptyOrNull(dgvAppointments))
                 return;
 
-            int appointmentId = (int)dgvAppointments.CurrentRow.Cells[0].Value;
+            int appointmentId = (int)dgvAppointments.CurrentRow.Cells["AppointmentID"].Value;
 
             ViewAppointment viewAppointment = new ViewAppointment(appointmentId);
             viewAppointment.OnSave += RefreshDgv;
@@ -149,7 +149,7 @@ namespace ClinicSystem.Appointments
             if (ValidationHelper.IsDgvEmptyOrNull(dgvAppointments))
                 return;
 
-            int appointmentId = (int)dgvAppointments.CurrentRow.Cells[0].Value;
+            int appointmentId = (int)dgvAppointments.CurrentRow.Cells["AppointmentID"].Value;
 
             Appointment app = await Appointment.FindAppointmentByID(appointmentId);
 
@@ -170,7 +170,7 @@ namespace ClinicSystem.Appointments
             if (ValidationHelper.IsDgvEmptyOrNull(dgvAppointments) || e.RowIndex < 0)
                 return;
 
-            int appointmentId = (int)dgvAppointments.CurrentRow.Cells[0].Value;
+            int appointmentId = (int)dgvAppointments.CurrentRow.Cells["AppointmentID"].Value;
 
             ViewAppointment viewAppointment = new ViewAppointment(appointmentId);
             viewAppointment.ShowDialog();
@@ -183,7 +183,7 @@ namespace ClinicSystem.Appointments
             if (ValidationHelper.IsDgvEmptyOrNull(dgvAppointments))
                 return;
 
-            int appointmentId = (int)dgvAppointments.CurrentRow.Cells[0].Value;
+            int appointmentId = (int)dgvAppointments.CurrentRow.Cells["AppointmentID"].Value;
 
             BookAppointment viewAppointment = new BookAppointment(appointmentId, EnAppointmentStatuses.Rescheduled);
             viewAppointment.OnSave += RefreshDgv;
@@ -197,7 +197,7 @@ namespace ClinicSystem.Appointments
             if (ValidationHelper.IsDgvEmptyOrNull(dgvAppointments))
                 return;
 
-            int appointmentId = (int)dgvAppointments.CurrentRow.Cells[0].Value;
+            int appointmentId = (int)dgvAppointments.CurrentRow.Cells["AppointmentID"].Value;
 
             PerformAppointment performAppointment = new PerformAppointment(appointmentId);
             performAppointment.OnSave += RefreshDgv;
@@ -208,7 +208,7 @@ namespace ClinicSystem.Appointments
             if (!ValidationHelper.CheckAccess(EnRole.Receptionist, EnRole.Owner))
                 return;
 
-            int appointmentId = (int)dgvAppointments.CurrentRow.Cells[0].Value;
+            int appointmentId = (int)dgvAppointments.CurrentRow.Cells["AppointmentID"].Value;
             AddAppointmentReminder addReminder = new AddAppointmentReminder(appointmentId);
             addReminder.ShowDialog();
         }
@@ -217,7 +217,7 @@ namespace ClinicSystem.Appointments
             if (!ValidationHelper.CheckAccess(EnRole.Receptionist, EnRole.Owner))
                 return;
 
-            int appointmentId = (int)dgvAppointments.CurrentRow.Cells[0].Value;
+            int appointmentId = (int)dgvAppointments.CurrentRow.Cells["AppointmentID"].Value;
 
             ManageAppointmentReminders reminders = new ManageAppointmentReminders(appointmentId);
             reminders.ShowDialog();
@@ -227,7 +227,7 @@ namespace ClinicSystem.Appointments
             if (!ValidationHelper.CheckAccess(EnRole.Receptionist, EnRole.Owner))
                 return;
 
-            int appointmentId = (int)dgvAppointments.CurrentRow.Cells[0].Value;
+            int appointmentId = (int)dgvAppointments.CurrentRow.Cells["AppointmentID"].Value;
             Appointment appointment = await Appointment.FindAppointmentByID(appointmentId);
             OperationResult result = await appointment.CancelAppointment(appointmentId);
 
@@ -238,7 +238,6 @@ namespace ClinicSystem.Appointments
 
             RefreshDgv(appointment);
         }
-
         private void BtnNext_Click(object sender, EventArgs e)
         {
             if (ValidationHelper.IsDgvEmptyOrNull(dgvAppointments) && PageNumber > 0)
@@ -250,7 +249,6 @@ namespace ClinicSystem.Appointments
             PageNumber++;
             ManageAppointments_Load(sender, e);
         }
-
         private void BtnPrevious_Click(object sender, EventArgs e)
         {
             if (PageNumber <= 0 && ValidationHelper.IsDgvEmptyOrNull(dgvAppointments))

@@ -140,7 +140,7 @@ namespace ClinicSystem.Patients
             if (ValidationHelper.IsDgvEmptyOrNull(dgvPatients))
                 return;
 
-            int patientId = (int)dgvPatients.CurrentRow.Cells[0].Value;
+            int patientId = (int)dgvPatients.CurrentRow.Cells["PatientID"].Value;
 
             ViewPatient viewPatient = new ViewPatient(patientId);
             viewPatient.ShowDialog();
@@ -150,7 +150,7 @@ namespace ClinicSystem.Patients
             if (ValidationHelper.IsDgvEmptyOrNull(dgvPatients))
                 return;
 
-            int patientId = (int)dgvPatients.CurrentRow.Cells[0].Value;
+            int patientId = (int)dgvPatients.CurrentRow.Cells["PatientID"].Value;
 
             ViewPatient viewPatient = new ViewPatient(patientId);
             viewPatient.ShowDialog();

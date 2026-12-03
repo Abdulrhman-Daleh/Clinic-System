@@ -123,7 +123,7 @@ namespace ClinicSystem.Policies
 
             if (!EmptyDGV)
             {
-                int policyId = (int)dgvPolicies.CurrentRow.Cells[0].Value;
+                int policyId = (int)dgvPolicies.CurrentRow.Cells["PolicyID"].Value;
 
                 Policy policyInfo = await Policy.FindPolicyByID(policyId);
 
@@ -189,7 +189,7 @@ namespace ClinicSystem.Policies
 
         private async void archiveToolStripMenuItem_Click(object sender, System.EventArgs e)
         {
-            int policyId = (int)dgvPolicies.CurrentRow.Cells[0].Value;
+            int policyId = (int)dgvPolicies.CurrentRow.Cells["PolicyID"].Value;
             if (!Policy.UpdatePolicyStatus(policyId, EnPolicyStatuses.Archived))
             {
                 MessageBox.Show("Failed to archive this policy", "Failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
@@ -201,7 +201,7 @@ namespace ClinicSystem.Policies
         }
         private async void suspendToolStripMenuItem_Click(object sender, System.EventArgs e)
         {
-            int policyId = (int)dgvPolicies.CurrentRow.Cells[0].Value;
+            int policyId = (int)dgvPolicies.CurrentRow.Cells["PolicyID"].Value;
             if (!Policy.UpdatePolicyStatus(policyId, EnPolicyStatuses.Suspended))
             {
                 MessageBox.Show("Failed to suspend this policy", "Failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
@@ -225,7 +225,7 @@ namespace ClinicSystem.Policies
         }
         private async void approveToolStripMenuItem_Click(object sender, System.EventArgs e)
         {
-            int policyId = (int)dgvPolicies.CurrentRow.Cells[0].Value;
+            int policyId = (int)dgvPolicies.CurrentRow.Cells["PolicyID"].Value;
             if (!Policy.UpdatePolicyStatus(policyId, EnPolicyStatuses.Active))
             {
                 MessageBox.Show("Failed to archive this policy", "Failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
