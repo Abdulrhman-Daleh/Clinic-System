@@ -78,7 +78,7 @@ namespace Business
             if (!result.IsSuccess)
                 return result;
 
-            result = Util.CanAccessForm(EnRole.Receptionist, EnRole.Doctor);
+            result = Util.CanAccessForm(EnRole.Receptionist, EnRole.Owner);
 
             if (!result.IsSuccess)
                 return result;

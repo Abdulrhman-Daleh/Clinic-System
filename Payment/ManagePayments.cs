@@ -46,7 +46,11 @@ namespace ClinicSystem.Payment
         private async void ReciveAppointmentInfo(Appointment appointment)
         {
             if (ValidationHelper.IsEmptyOrNull(appointment))
+            {
+                this.payments = new BindingList<PaymentList>();
+                CommonOperations.ResetDataGrid(dgvPayments, payments, lblRecords, "");
                 return;
+            }
 
             this.appointmentId = appointment.AppointmentID;
             await LoadPaymentsToDGV();
@@ -98,6 +102,23 @@ namespace ClinicSystem.Payment
 
                 CommonOperations.LoadDataToDGV(dgvPayments, temp, lblRecords);
             }
+        }
+        private void dgvPayments_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (ValidationHelper.IsDgvEmptyOrNull(dgvPayments))
+                return;
+
+            int paymentId = (int)dgvPayments.CurrentRow.Cells["PaymentID"].Value;
+
+            ViewPayment viewPayment = new ViewPayment(paymentId);
+            viewPayment.ShowDialog();
+        }
+        private void viewPaymentToolStripMenuItem_Click(object sender, System.EventArgs e)
+        {
+            int paymentId = (int)dgvPayments.CurrentRow.Cells["PaymentID"].Value;
+
+            ViewPayment viewPayment = new ViewPayment(paymentId);
+            viewPayment.ShowDialog();
         }
     }
 }

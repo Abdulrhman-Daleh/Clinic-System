@@ -15,9 +15,7 @@ namespace Data_Access
     {
         public static int AddNewPayment(PaymentDto payment)
         {
-            string query = @"insert into Payments (AppointmentID, PenaltyID, PaymentStatusID, ProccessByID, PaymentDate, PaymentAmount)
-            values (@AppointmentId, @PenaltyId, @PaymentStatusId, @ProccessById, GetDate(), @PaymentAmount);
-            select SCOPE_IDENTITY();";
+            string query = @"AddNewPayment";
 
             List<SqlParameter> parameters = new List<SqlParameter>()
             {
@@ -28,10 +26,15 @@ namespace Data_Access
                 new SqlParameter("@PaymentAmount", SqlDbType.Decimal) {Value = payment.PaymentAmount }
             };
 
-            object obj = DataAccessHelper.ExecuteScalar(query, parameters);
+            List<SqlParameter> outputParamters = new List<SqlParameter>()
+            {
+                new SqlParameter("@PaymentId", SqlDbType.Int) {Direction = ParameterDirection.Output}
+            };
 
-            if (obj != null && int.TryParse(obj.ToString(), out int id))
-                return id;
+            bool result = DataAccessHelper.ExecuteNonQueryStoredProcedure<bool>(query, parameters, outputParamters);
+
+            if (result)
+                return (int)outputParamters[0].Value;
 
             return -1;
         }

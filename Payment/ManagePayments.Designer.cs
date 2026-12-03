@@ -61,6 +61,7 @@
             this.dgvPayments.RowTemplate.Height = 24;
             this.dgvPayments.Size = new System.Drawing.Size(787, 347);
             this.dgvPayments.TabIndex = 41;
+            this.dgvPayments.CellDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvPayments_CellDoubleClick);
             // 
             // cmsPayments
             // 
@@ -70,7 +71,7 @@
             this.viewPaymentToolStripMenuItem});
             this.cmsPayments.Name = "cmsPeople";
             this.cmsPayments.RenderMode = System.Windows.Forms.ToolStripRenderMode.Professional;
-            this.cmsPayments.Size = new System.Drawing.Size(236, 42);
+            this.cmsPayments.Size = new System.Drawing.Size(236, 70);
             this.cmsPayments.Opening += new System.ComponentModel.CancelEventHandler(this.cmsPayments_Opening);
             // 
             // viewPaymentToolStripMenuItem
@@ -80,6 +81,7 @@
             this.viewPaymentToolStripMenuItem.Name = "viewPaymentToolStripMenuItem";
             this.viewPaymentToolStripMenuItem.Size = new System.Drawing.Size(235, 38);
             this.viewPaymentToolStripMenuItem.Text = "View Payment";
+            this.viewPaymentToolStripMenuItem.Click += new System.EventHandler(this.viewPaymentToolStripMenuItem_Click);
             // 
             // label1
             // 
