@@ -26,7 +26,8 @@ namespace Data_Access
                     Price = (decimal)reader["Price"],
                     PenaltyClosedDate = (reader["PenaltyClosedDate"] == DBNull.Value) ? (DateTime?)null : (DateTime)reader["PenaltyClosedDate"],
                     PenaltyDueDate = (DateTime)reader["PenaltyDueDate"],
-                    Status = (string)reader["Status"]
+                    Status = (string)reader["Status"],
+                    AppointmentID = (int)reader["AppointmentID"]
                 };
             }
             catch (Exception ex)
@@ -39,6 +40,7 @@ namespace Data_Access
         {
             string query = @"select 
 				PenaltyID,
+                appo.AppointmentID,
 				concat(person.Firstname, ' ', person.Lastname) as Patient,
 				PenaltyAmount as Price,
 				PenaltyDueDate,
@@ -56,6 +58,7 @@ namespace Data_Access
         {
             string query = @"select 
 				PenaltyID,
+                appo.AppointmentID,
 				concat(person.Firstname, ' ', person.Lastname) as Patient,
 				PenaltyAmount as Price,
 				PenaltyDueDate,
@@ -79,6 +82,7 @@ namespace Data_Access
         {
             string query = @"select 
 				PenaltyID,
+                appo.AppointmentID,
 				concat(person.Firstname, ' ', person.Lastname) as Patient,
 				PenaltyAmount as Price,
 				PenaltyDueDate,

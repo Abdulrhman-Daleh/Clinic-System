@@ -80,18 +80,14 @@ namespace ClinicSystem.Penaltes
         private void SetUp()
         {
             cbFilterBy.Items.AddRange(new string[] { "None", "PenaltyID", "Patient", "Status" });
-
-
         }
         private async Task LoadPenalties()
         {
             if (appointmentId <= 0)
                 Penalties = await PenaltyList.GetAllPenalties();
             else
-            {
-                await findAppointmentCtrl1.LoadAppointmentInfo(appointmentId);
                 Penalties = await PenaltyList.GetAllPenaltiesByAppointmentID(appointmentId);
-            }
+
 
             CommonOperations.LoadDataToDGV(dgvPenalties, Penalties, lblRecords);
             cbFilterBy.SelectedIndex = 0;
@@ -102,25 +98,27 @@ namespace ClinicSystem.Penaltes
             findAppointmentCtrl1.OnFind += ReciveAppointmentInfo;
             await LoadPenalties();
         }
-
         private async void ReciveAppointmentInfo(Appointment appointment)
         {
             if (ValidationHelper.IsEmptyOrNull(appointment))
+            {
+                this.Penalties = new BindingList<PenaltyList>();
+                CommonOperations.ResetDataGrid(dgvPenalties, Penalties, lblRecords, "");
                 return;
+            }
 
             this.appointmentId = appointment.AppointmentID;
             await LoadPenalties();
         }
-
         private void payPenaltyToolStripMenuItem_Click(object sender, System.EventArgs e)
         {
-            int penaltyId = (int)dgvPenalties.CurrentRow.Cells[0].Value;
+            int penaltyId = (int)dgvPenalties.CurrentRow.Cells["PenaltyID"].Value;
+            int appointmentId = (int)dgvPenalties.CurrentRow.Cells["AppointmentID"].Value;
 
-            AddNewPayment payPenalty = new AddNewPayment(null, penaltyId, AddNewPayment.EnAddMode.AddImmediately);
+            AddNewPayment payPenalty = new AddNewPayment(appointmentId, penaltyId, AddNewPayment.EnAddMode.AddImmediately);
             payPenalty.OnSave += RefreshDgv;
             payPenalty.ShowDialog();
         }
-
         private async void RefreshDgv(Business.Payment payment)
         {
             PenaltyList penalty = await PenaltyList.FindPenaltyListByID(payment.PenaltyID ?? -1);
@@ -132,13 +130,31 @@ namespace ClinicSystem.Penaltes
             CommonOperations.UpdateAfterAdding(Penalties, penalty, targetIndex);
             lblRecords.Text = $"{dgvPenalties.Rows.Count} records";
         }
-
         private void viewPaymentToolStripMenuItem_Click(object sender, System.EventArgs e)
         {
-            int penaltyId = (int)dgvPenalties.CurrentRow.Cells[0].Value;
+            int penaltyId = (int)dgvPenalties.CurrentRow.Cells["PenaltyID"].Value;
 
             ViewPenalty viewPenalty = new ViewPenalty(penaltyId);
             viewPenalty.ShowDialog();
+        }
+        private void dgvPenalties_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (ValidationHelper.IsDgvEmptyOrNull(dgvPenalties))
+                return;
+
+            int penaltyId = (int)dgvPenalties.CurrentRow.Cells["PenaltyID"].Value;
+
+            ViewPenalty viewPenalty = new ViewPenalty(penaltyId);
+            viewPenalty.ShowDialog();
+        }
+        private void SetToolTipControlStatus(bool status)
+        {
+            viewPaymentToolStripMenuItem.Enabled = status;
+            payPenaltyToolStripMenuItem.Enabled = status;
+        }
+        private void cmsPenalties_Opening(object sender, CancelEventArgs e)
+        {
+            SetToolTipControlStatus(!ValidationHelper.IsDgvEmptyOrNull(dgvPenalties));
         }
     }
 }

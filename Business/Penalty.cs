@@ -86,6 +86,7 @@ namespace Business
 
 
             penalty.Appointment.AppointmentStatuses = EnAppointmentStatuses.NoShow;
+            appointment.AppointmentStatuses = EnAppointmentStatuses.NoShow;
             penalty.PenaltyAmount = policy.NoShowFee ?? 0;
             penalty.PenaltyWrittenDate = DateTime.Now;
             penalty.PenaltyDueDate = DateTime.Now.AddDays(7);

@@ -62,6 +62,7 @@
             this.dgvPenalties.RowTemplate.Height = 24;
             this.dgvPenalties.Size = new System.Drawing.Size(787, 347);
             this.dgvPenalties.TabIndex = 42;
+            this.dgvPenalties.CellDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvPenalties_CellDoubleClick);
             // 
             // cmsPenalties
             // 
@@ -72,21 +73,24 @@
             this.payPenaltyToolStripMenuItem});
             this.cmsPenalties.Name = "cmsPeople";
             this.cmsPenalties.RenderMode = System.Windows.Forms.ToolStripRenderMode.Professional;
-            this.cmsPenalties.Size = new System.Drawing.Size(223, 80);
+            this.cmsPenalties.Size = new System.Drawing.Size(227, 108);
+            this.cmsPenalties.Opening += new System.ComponentModel.CancelEventHandler(this.cmsPenalties_Opening);
             // 
             // viewPaymentToolStripMenuItem
             // 
             this.viewPaymentToolStripMenuItem.Image = global::ClinicSystem.Properties.Resources.money_32;
             this.viewPaymentToolStripMenuItem.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.viewPaymentToolStripMenuItem.Name = "viewPaymentToolStripMenuItem";
-            this.viewPaymentToolStripMenuItem.Size = new System.Drawing.Size(222, 38);
+            this.viewPaymentToolStripMenuItem.Size = new System.Drawing.Size(226, 38);
             this.viewPaymentToolStripMenuItem.Text = "View Penalty";
             this.viewPaymentToolStripMenuItem.Click += new System.EventHandler(this.viewPaymentToolStripMenuItem_Click);
             // 
             // payPenaltyToolStripMenuItem
             // 
+            this.payPenaltyToolStripMenuItem.Image = global::ClinicSystem.Properties.Resources.money_bag_32;
+            this.payPenaltyToolStripMenuItem.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.payPenaltyToolStripMenuItem.Name = "payPenaltyToolStripMenuItem";
-            this.payPenaltyToolStripMenuItem.Size = new System.Drawing.Size(222, 38);
+            this.payPenaltyToolStripMenuItem.Size = new System.Drawing.Size(226, 38);
             this.payPenaltyToolStripMenuItem.Text = "Pay Penalty";
             this.payPenaltyToolStripMenuItem.Click += new System.EventHandler(this.payPenaltyToolStripMenuItem_Click);
             // 

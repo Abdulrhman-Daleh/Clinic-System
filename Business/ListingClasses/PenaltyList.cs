@@ -14,6 +14,7 @@ namespace Business.ListingClasses
         public DateTime PenaltyDueDate { get; set; }
         public DateTime? PenaltyClosedDate { get; set; }
         public string Status { get; set; }
+        public int AppointmentID { get; set; }
         private static PenaltyList FromDto(PenaltyListDto penalty)
         {
             return new PenaltyList()
@@ -23,7 +24,8 @@ namespace Business.ListingClasses
                 Price = penalty.Price,
                 PenaltyDueDate = penalty.PenaltyDueDate,
                 PenaltyClosedDate = penalty.PenaltyClosedDate,
-                Status = penalty.Status
+                Status = penalty.Status,
+                AppointmentID = penalty.AppointmentID,
             };
         }
         public async static Task<BindingList<PenaltyList>> GetAllPenalties()
