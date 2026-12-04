@@ -188,5 +188,30 @@ namespace Data_Access
 
             return false;
         }
+        public static decimal RemainingAmountToPay(int penaltyId)
+        {
+            decimal amount = 0;
+
+            string query = @"select 
+                (
+                    PenaltyAmount - 
+                 (select ISNULL((select Sum(PaymentAmount) from Payments
+        	        where PenaltyID = @PenaltyId), 0))
+                ) 
+                from Penalties
+	            where PenaltyID = @PenaltyId";
+
+            List<SqlParameter> parameters = new List<SqlParameter>()
+            {
+                new SqlParameter("@PenaltyId", SqlDbType.Int) { Value =  penaltyId}
+            };
+
+            object result = DataAccessHelper.ExecuteScalar(query, parameters);
+
+            if (result != null && decimal.TryParse(result.ToString(), out decimal r))
+                amount = r;
+
+            return amount;
+        }
     }
 }

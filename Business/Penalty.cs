@@ -109,5 +109,14 @@ namespace Business
 
             return await FromDto(peDto);
         }
+        public static decimal RemainingAmountToPay(int penaltyId)
+        {
+            return PenaltyData.RemainingAmountToPay(penaltyId);
+        }
+
+        public static bool HasRemainingAmountToPay(int penaltyId)
+        {
+            return RemainingAmountToPay(penaltyId) > 0;
+        }
     }
 }

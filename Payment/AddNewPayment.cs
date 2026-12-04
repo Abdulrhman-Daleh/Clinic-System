@@ -21,7 +21,6 @@ namespace ClinicSystem.Payment
 
         public delegate void SendPaymentOnSave(Business.Payment paymentInfo);
         public event SendPaymentOnSave OnSave;
-
         private async void SetUp(int? appointmentId, int? penaltyId)
         {
             payment = new Business.Payment();
@@ -44,9 +43,7 @@ namespace ClinicSystem.Payment
             Text = pageTitle;
             btnSave.Text = saveButtonText;
         }
-
         private void btnCancel_Click(object sender, EventArgs e) => Close();
-
         private void CollectData()
         {
             payment.PaymentDate = DateTime.Now;
@@ -55,7 +52,6 @@ namespace ClinicSystem.Payment
             payment.PaymentStatus = EnPaymentStatuses.Pending;
             payment.PaymentAmount = Convert.ToDecimal(mskPaymentAmount.Text);
         }
-
         private void PerformSave()
         {
             ValidateChildren();
@@ -87,21 +83,19 @@ namespace ClinicSystem.Payment
             if (!result.IsSuccess)
                 return;
 
+            OnSave?.Invoke(payment);
             lblPaymentId.Text = $"pay-{payment.PaymentID}";
             btnSave.Enabled = false;
             mskPaymentAmount.Enabled = false;
         }
-
         private void btnSave_Click(object sender, EventArgs e)
         {
             PerformSave();
         }
-
         private void mskPaymentAmount_KeyPress(object sender, KeyPressEventArgs e)
         {
             ValidationHelper.HandleInputType(e, true, false);
         }
-
         private void mskPaymentAmount_Validating(object sender, System.ComponentModel.CancelEventArgs e)
         {
             if (!decimal.TryParse(mskPaymentAmount.Text, out decimal price) || price < 0)

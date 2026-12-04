@@ -119,6 +119,7 @@ namespace ClinicSystem.Penaltes
             payPenalty.OnSave += RefreshDgv;
             payPenalty.ShowDialog();
         }
+
         private async void RefreshDgv(Business.Payment payment)
         {
             PenaltyList penalty = await PenaltyList.FindPenaltyListByID(payment.PenaltyID ?? -1);
@@ -155,6 +156,12 @@ namespace ClinicSystem.Penaltes
         private void cmsPenalties_Opening(object sender, CancelEventArgs e)
         {
             SetToolTipControlStatus(!ValidationHelper.IsDgvEmptyOrNull(dgvPenalties));
+
+            if (ValidationHelper.IsDgvEmptyOrNull(dgvPenalties))
+                return;
+
+            int penaltyId = (int)dgvPenalties.CurrentRow.Cells["PenaltyID"].Value;
+            payPenaltyToolStripMenuItem.Enabled = Penalty.HasRemainingAmountToPay(penaltyId);
         }
     }
 }

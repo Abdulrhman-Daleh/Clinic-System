@@ -17,6 +17,7 @@ namespace Business
         public decimal PaymentAmount { get; set; }
         public Appointment Appointment { get; set; }
         public Staff ProccessBy { get; set; }
+        public Penalty Penalty { get; set; }
         public static PaymentDto ToDTO(Payment payment)
         {
             if (payment == null)
@@ -49,7 +50,10 @@ namespace Business
             };
 
             payment.Appointment = await Appointment.FindAppointmentByID(payment.AppointmentID ?? -1);
+
             payment.ProccessBy = await Staff.FindStaffById(payment.ProccessByID);
+
+            payment.Penalty = await Penalty.FindPenaltyById(payment.PenaltyID ?? -1);
 
             return payment;
         }
@@ -109,6 +113,13 @@ namespace Business
 
             if (!Util.IsValidId(ProccessByID) || !(PaymentAmount > 0) || Appointment == null || ProccessBy == null)
                 return new OperationResult("Payment is not valid to save", "Not Valid", false);
+
+            if (Penalty != null)
+            {
+                decimal remain = Penalty.RemainingAmountToPay(Penalty.PenaltyID);
+                if (PaymentAmount > remain)
+                    return new OperationResult($"Payment amount is higher then Penalty remaining Amount Is {remain}", "To Much Paid", false);
+            }
 
             return new OperationResult("Payment is valid", "Valid", true);
 
