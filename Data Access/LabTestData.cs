@@ -336,30 +336,6 @@ namespace Data_Access
                 parameters,
                 LabTestListingMapper);
         }
-        public static async Task<BindingList<LabTestListingDto>> GetLabTests()
-        {
-            string query = @"
-        SELECT
-            lt.LabID,
-            lt.TestName,
-            ts.TestStatusText as Status,
-            lt.RequestDate as Requested,
-            lt.PerformDate as Performed,
-            lt.ResultRecordedAt as Resulted,
-            lt.TestResult as Result
-        FROM LabTests AS lt
-        INNER JOIN Staff AS s
-            ON lt.NurseID = s.StaffID
-        INNER JOIN People AS p
-            ON s.PersonID = p.PersonID
-        INNER JOIN TestsStatuses AS ts
-            ON lt.TestStatusID = ts.TestStatusID";
-
-            return await DataAccessHelper.ExecuteObjectList(
-                query,
-                null,
-                LabTestListingMapper);
-        }
         private static LabTestQueueListingDto LabTestQueueMapper(SqlDataReader reader)
         {
             try
@@ -428,6 +404,29 @@ namespace Data_Access
                 query,
                 parameters,
                 LabTestQueueMapper);
+        }
+        public static bool DoesPatientHasPendingLabTest(int patientId)
+        {
+            bool result = false;
+
+            string query = @"select
+	        1 
+            from LabTests as l 
+	        inner join Appointments as appo on l.AppointmentID = l.AppointmentID
+	        inner join Patients as p on p.PatientID = appo.PatientID
+	        where PerformDate = null and ResultRecordedAt = null and p.PatientID = @PatientId;";
+
+            List<SqlParameter> parameters = new List<SqlParameter>()
+            {
+                new SqlParameter("@PatientId", SqlDbType.Int) { Value = patientId }
+            };
+
+            object r = DataAccessHelper.ExecuteScalar(query, parameters);
+
+            if (r != null && bool.TryParse(r.ToString(), out result))
+                return result;
+
+            return result;
         }
     }
 }

@@ -50,7 +50,9 @@ namespace ClinicSystem.Appointments
         }
         private void SetUp()
         {
-            cbFilterBy.Items.AddRange(new object[] { "None", "AppointmentID", "Patient", "Doctor", "Status", "CalenderDay" });
+            if (cbFilterBy.Items.Count <= 0)
+                cbFilterBy.Items.AddRange(new object[] { "None", "AppointmentID", "Patient", "Doctor", "Status", "CalenderDay" });
+
             cbFilterBy.SelectedIndex = 0;
         }
         private void RefreshFilter(int newFilterIndex)

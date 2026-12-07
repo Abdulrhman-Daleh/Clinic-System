@@ -30,7 +30,7 @@ namespace ClinicSystem.Appointments.Controls
         {
             CommonOperations.SetUpDefaultControlsValue(new List<Control>()
             {
-                lblType, lblTypeTitle, lblStatus, lnkSOAPNote, lnkReferral, lnkPrescription, lnkPenalty, lnkPayment, lblPatientId, lnkLabTest, lblDoctor, lblDate, lblFrozen
+                lblType, lblTypeTitle, lblStatus, lnkSOAPNote, lnkReferral, lnkPrescription, lnkPenalty, lnkPayment, lblPatientId, lnkLabTest, lblDoctor, lblDate, lblFrozen, lblUnpaidfees
             }, DefaultLinkValue);
 
             lnkSOAPNote.Enabled = false;

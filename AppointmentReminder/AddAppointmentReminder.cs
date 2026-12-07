@@ -45,6 +45,13 @@ namespace ClinicSystem.AppointmentReminder
                 return;
             }
 
+            if (appointment.IsAppointmentOutDated())
+            {
+                MessageBox.Show("Appointment is outdated sending remainder is not allowed", "Not Allowed", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                Close();
+                return;
+            }
+
             if (appointment.AppointmentStatuses == AppEnums.cs.EnAppointmentStatuses.InRoom)
             {
                 MessageBox.Show("Patient is in room getting treated", "Not Allowed", MessageBoxButtons.OK, MessageBoxIcon.Error);

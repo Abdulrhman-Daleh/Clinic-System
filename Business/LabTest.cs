@@ -292,5 +292,9 @@ namespace Business
                 "Invalid",
                 false);
         }
+        public static bool DoesPatientHasPendingLabTest(int patientId)
+        {
+            return LabTestData.DoesPatientHasPendingLabTest(patientId);
+        }
     }
 }

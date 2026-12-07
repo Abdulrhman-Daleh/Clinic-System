@@ -231,16 +231,19 @@ namespace Business
                 }
             }
             else
-            {
-
                 result = IsAppointmentValidToSave();
-            }
+
 
             if (!result.IsSuccess)
                 return result;
 
             if (!closeAppointment)
                 result = EnsureNoBackToBackBooking();
+
+            if (!result.IsSuccess)
+                return result;
+
+            result = ValidateNoPendingLabTest();
 
             if (!result.IsSuccess)
                 return result;
@@ -320,6 +323,16 @@ namespace Business
         {
             return AppointmentData.NoOverlapWithLastAppointment(ToDto(this));
         }
+
+        private OperationResult ValidateNoPendingLabTest()
+        {
+            if (LabTest.DoesPatientHasPendingLabTest(PatientID) && AppointmentTypes != EnAppointmentTypes.ChronicCare)
+            {
+                return new OperationResult("Patient not allowed to book new appointment unless urgent when he has pending lab tests", "Not Allowed", false);
+            }
+
+            return new OperationResult("appointment is valid", "Valid", true);
+        }
         public static async Task<Appointment> FindAppointmentByID(int appointmentId)
         {
 
@@ -374,6 +387,9 @@ namespace Business
             if (!IsStillActive())
                 return new OperationResult("Appointment is not longer active", "Not Active", false);
 
+            if (IsAppointmentOutDated())
+                return new OperationResult("Appointment is outdated cancellation does not fix it close it and book new one", "Not Allowed", false);
+
             OperationResult result = await CheckSaveAccess();
 
             if (!result.IsSuccess)
@@ -420,43 +436,28 @@ namespace Business
                 Staff == null ||
                 Patient.PatientId != PatientID ||
                 Staff.StaffId != StaffID)
-            {
-                return new OperationResult(
-                    "Patient or staff information is invalid.",
-                    "Invalid",
-                    false);
-            }
+                return new OperationResult("Patient or staff information is invalid.", "Invalid", false);
 
             if (!Staff.IsActive)
-            {
-                return new OperationResult(
-                    "Cannot schedule an appointment with inactive staff.",
-                    "Invalid",
-                    false);
-            }
+                return new OperationResult("Cannot schedule an appointment with inactive staff.", "Invalid", false);
 
             if (Penalty.PatientHasAPenalty(PatientID))
                 return new OperationResult("Patient already has a penalty", "Invalid", false);
 
             if (Penalty.PatientHasFreezePeriod(PatientID))
-                return new OperationResult("Patient has a freeze booking period try again later", "Not Allowed", false);
-
+                return new OperationResult("Patient has a freeze booking period. Try again later.", "Not Allowed", false);
 
             if (AppointmentDate <= DateTime.Now)
-                return new OperationResult("Cannot add an appointment in the past", "Invalid", false);
+                return new OperationResult("Cannot add an appointment in the past.", "Invalid", false);
+
+            if (AppointmentStatuses == EnAppointmentStatuses.Rescheduled && IsAppointmentOutDated())
+                return new OperationResult("Appointment is outdated. Rescheduling only works on active appointments.", "Invalid", false);
+
 
             if (!NoOverlapWithLastAppointment())
-            {
-                return new OperationResult(
-                    "Staff already has an appointment during this time.",
-                    "Appointment Conflict",
-                    false);
-            }
+                return new OperationResult("Staff already has an appointment during this time.", "Appointment Conflict", false);
 
-            return new OperationResult(
-                "Appointment information is valid to save.",
-                "Valid",
-                true);
+            return new OperationResult("Appointment information is valid to save.", "Valid", true);
         }
         public bool IsStillActive() =>
             AppointmentStatuses != EnAppointmentStatuses.Completed &&
