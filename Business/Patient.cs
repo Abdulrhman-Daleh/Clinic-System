@@ -46,6 +46,7 @@ namespace Business
                 Lastname = patientDto.Lastname,
                 Gender = patientDto.Gender == 'M' ? EnGender.Male : EnGender.Female
             };
+
         }
         public Patient()
         {
@@ -129,7 +130,6 @@ namespace Business
 
             return null;
         }
-
         public static int GetTotalPatientsCount()
         {
             return PatientData.GetTotalPatientsCount();

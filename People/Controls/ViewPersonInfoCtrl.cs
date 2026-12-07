@@ -40,7 +40,7 @@ namespace ClinicSystem.People
         private void SetUp()
         {
             CommonOperations.SetUpDefaultControlsValue(
-                new List<Control>() { lblFirstname, lblLastname, lblGender, lblTopGender },
+                new List<Control>() { lblFirstname, lblLastname, lblGender, lblTopGender, lblRegisteredAs },
                 "Not Set");
 
         }
