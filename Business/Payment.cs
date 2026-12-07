@@ -36,7 +36,7 @@ namespace Business
         public static async Task<Payment> FromDto(PaymentDto paymentDto)
         {
             if (paymentDto == null)
-                return new Payment();
+                return null;
 
             Payment payment = new Payment()
             {

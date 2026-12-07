@@ -116,7 +116,7 @@ namespace Data_Access
                     ProccessByID = (int)reader["ProccessByID"],
                     PaymentDate = (DateTime)reader["PaymentDate"],
                     PenaltyID = reader["PenaltyID"] == DBNull.Value ? null : (int?)reader["PenaltyID"],
-                    PaymentStatus = (EnPaymentStatuses)reader["PaymentStatus"],
+                    PaymentStatus = (EnPaymentStatuses)reader["PaymentStatusID"],
                 };
             }
             catch (Exception ex)
@@ -128,7 +128,8 @@ namespace Data_Access
         }
         public static async Task<PaymentDto> FindPaymentByID(int paymentID)
         {
-            string query = @"";
+            string query = @"select PaymentID, AppointmentID, PaymentAmount, ProccessByID, PaymentDate, PenaltyID, PaymentStatusID from Payments
+        where PaymentID = @PaymentId";
 
             List<SqlParameter> parameters = new List<SqlParameter>()
             {

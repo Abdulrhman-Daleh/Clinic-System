@@ -49,7 +49,7 @@ namespace ClinicSystem.Payment
             payment.PaymentDate = DateTime.Now;
             payment.ProccessByID = Global.CurrentLoggedInStaff.StaffId;
             payment.ProccessBy = Global.CurrentLoggedInStaff;
-            payment.PaymentStatus = EnPaymentStatuses.Pending;
+            payment.PaymentStatus = EnPaymentStatuses.Completed;
             payment.PaymentAmount = Convert.ToDecimal(mskPaymentAmount.Text);
         }
         private void PerformSave()
