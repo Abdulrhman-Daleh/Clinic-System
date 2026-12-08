@@ -32,6 +32,8 @@ namespace ClinicSystem.Payment
             if (ValidationHelper.IsEmptyOrNull(viewAppointmentInfoCtrl1.CurrentAppointment))
                 return;
 
+            payment.Penalty = await Penalty.FindPenaltyById(penaltyId ?? -1);
+
             payment.Appointment = viewAppointmentInfoCtrl1.CurrentAppointment;
 
             viewStaffInfoCtrl1.LoadStaffInfo(payment.Appointment.Staff);
@@ -50,7 +52,7 @@ namespace ClinicSystem.Payment
             payment.ProccessByID = Global.CurrentLoggedInStaff.StaffId;
             payment.ProccessBy = Global.CurrentLoggedInStaff;
             payment.PaymentStatus = EnPaymentStatuses.Completed;
-            payment.PaymentAmount = Convert.ToDecimal(mskPaymentAmount.Text);
+            payment.PaymentAmount = Convert.ToDecimal(txtPaymentAmount.Text);
         }
         private void PerformSave()
         {
@@ -86,7 +88,7 @@ namespace ClinicSystem.Payment
             OnSave?.Invoke(payment);
             lblPaymentId.Text = $"pay-{payment.PaymentID}";
             btnSave.Enabled = false;
-            mskPaymentAmount.Enabled = false;
+            txtPaymentAmount.Enabled = false;
         }
         private void btnSave_Click(object sender, EventArgs e)
         {
@@ -98,13 +100,45 @@ namespace ClinicSystem.Payment
         }
         private void mskPaymentAmount_Validating(object sender, System.ComponentModel.CancelEventArgs e)
         {
-            if (!decimal.TryParse(mskPaymentAmount.Text, out decimal price) || price < 0)
+            if (!decimal.TryParse(txtPaymentAmount.Text, out decimal price) || price < 0)
             {
-                errors.SetError(mskPaymentAmount, "Enter a valid unit price");
+                errors.SetError(txtPaymentAmount, "Enter a valid unit price");
                 return;
             }
 
-            errors.SetError(mskPaymentAmount, null);
+            errors.SetError(txtPaymentAmount, null);
+        }
+
+        private void txtPaymentAmount_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            bool containsDot = txtPaymentAmount.Text.Contains(".");
+
+            if (containsDot && e.KeyChar == '.')
+            {
+                MessageBox.Show("There is already a . in you're number only one is allowed", "Not Allowed", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                e.Handled = true;
+            }
+            else
+            {
+                if (!containsDot && e.KeyChar != '.')
+                {
+                    if (e.KeyChar.Equals(' '))
+                        e.Handled = true;
+                    else
+                        ValidationHelper.HandleInputType(e, true, false);
+                }
+            }
+        }
+
+        private void txtPaymentAmount_Validating(object sender, System.ComponentModel.CancelEventArgs e)
+        {
+            if (!decimal.TryParse(txtPaymentAmount.Text, out decimal price) || price < 0)
+            {
+                errors.SetError(txtPaymentAmount, "Enter a valid unit price");
+                return;
+            }
+
+            errors.SetError(txtPaymentAmount, null);
         }
     }
 }

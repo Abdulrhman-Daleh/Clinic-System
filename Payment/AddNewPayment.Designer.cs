@@ -39,7 +39,7 @@
             this.patientInfoCtrl1 = new ClinicSystem.Patients.Controls.PatientInfoCtrl();
             this.viewStaffInfoCtrl1 = new ClinicSystem.Staff.Controls.ViewStaffInfoCtrl();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
-            this.mskPaymentAmount = new System.Windows.Forms.MaskedTextBox();
+            this.txtPaymentAmount = new System.Windows.Forms.TextBox();
             this.pictureBox2 = new System.Windows.Forms.PictureBox();
             this.label3 = new System.Windows.Forms.Label();
             this.errors = new System.Windows.Forms.ErrorProvider(this.components);
@@ -138,7 +138,7 @@
             // 
             // groupBox1
             // 
-            this.groupBox1.Controls.Add(this.mskPaymentAmount);
+            this.groupBox1.Controls.Add(this.txtPaymentAmount);
             this.groupBox1.Controls.Add(this.pictureBox2);
             this.groupBox1.Controls.Add(this.label3);
             this.groupBox1.Location = new System.Drawing.Point(12, 646);
@@ -148,15 +148,15 @@
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Payment Details";
             // 
-            // mskPaymentAmount
+            // txtPaymentAmount
             // 
-            this.mskPaymentAmount.Location = new System.Drawing.Point(242, 42);
-            this.mskPaymentAmount.Mask = "00.0";
-            this.mskPaymentAmount.Name = "mskPaymentAmount";
-            this.mskPaymentAmount.Size = new System.Drawing.Size(186, 30);
-            this.mskPaymentAmount.TabIndex = 7;
-            this.mskPaymentAmount.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.mskPaymentAmount_KeyPress);
-            this.mskPaymentAmount.Validating += new System.ComponentModel.CancelEventHandler(this.mskPaymentAmount_Validating);
+            this.txtPaymentAmount.Location = new System.Drawing.Point(242, 44);
+            this.txtPaymentAmount.MaxLength = 6;
+            this.txtPaymentAmount.Name = "txtPaymentAmount";
+            this.txtPaymentAmount.Size = new System.Drawing.Size(159, 30);
+            this.txtPaymentAmount.TabIndex = 8;
+            this.txtPaymentAmount.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.txtPaymentAmount_KeyPress);
+            this.txtPaymentAmount.Validating += new System.ComponentModel.CancelEventHandler(this.txtPaymentAmount_Validating);
             // 
             // pictureBox2
             // 
@@ -222,7 +222,7 @@
         private System.Windows.Forms.GroupBox groupBox1;
         private System.Windows.Forms.PictureBox pictureBox2;
         private System.Windows.Forms.Label label3;
-        private System.Windows.Forms.MaskedTextBox mskPaymentAmount;
         private System.Windows.Forms.ErrorProvider errors;
+        private System.Windows.Forms.TextBox txtPaymentAmount;
     }
 }
