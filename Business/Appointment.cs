@@ -448,7 +448,7 @@ namespace Business
                 return new OperationResult("Patient has a freeze booking period. Try again later.", "Not Allowed", false);
 
             if (AppointmentDate <= DateTime.Now)
-                return new OperationResult("Cannot add an appointment in the past.", "Invalid", false);
+                return new OperationResult("Cannot add an appointment in the past or in current hour.", "Invalid", false);
 
             if (AppointmentStatuses == EnAppointmentStatuses.Rescheduled && IsAppointmentOutDated())
                 return new OperationResult("Appointment is outdated. Rescheduling only works on active appointments.", "Invalid", false);

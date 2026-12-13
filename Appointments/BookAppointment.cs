@@ -76,7 +76,7 @@ namespace ClinicSystem.Appointments
         private void BtnCancel_Click(object sender, EventArgs e) => Close();
         private async void SetUp(int index)
         {
-            dtpAppointmentDate.MinDate = DateTime.Now;
+            dtpAppointmentDate.MinDate = DateTime.Now.AddDays(1);
             dtpAppointmentDate.MaxDate = DateTime.Now.AddMonths(1);
             lblStatus.Text = "Not Set";
             await LoadAppointmentTypes();

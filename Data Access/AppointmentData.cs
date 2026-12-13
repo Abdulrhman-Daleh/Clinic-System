@@ -21,7 +21,7 @@ namespace Data_Access
             string query = @"insert into Appointments
 (PatientID, StaffID, AppointmentStatusID, AppointmentTypeID, AppointmentDate, AppointmentTime, AppointmentEndTime)
 	values
-	(@PatientID, @StaffID, @AppointmentStatusID, @AppointmentTypeID, GETDATE(), @AppointmentTime, @AppointmentEndTime);
+	(@PatientID, @StaffID, @AppointmentStatusID, @AppointmentTypeID, @AppointmentDate, @AppointmentTime, @AppointmentEndTime);
 	select SCOPE_IDENTITY();";
 
             List<SqlParameter> parameters = new List<SqlParameter>()
@@ -31,7 +31,8 @@ namespace Data_Access
                 new SqlParameter("@AppointmentStatusID", SqlDbType.Int) {Value = appointmentDto.AppointmentStatuses },
                 new SqlParameter("@AppointmentTypeID", SqlDbType.Int) {Value = appointmentDto.AppointmentTypes },
                 new SqlParameter("@AppointmentTime", SqlDbType.Time) {Value = appointmentDto.AppointmentTime },
-                new SqlParameter("@AppointmentEndTime", SqlDbType.Time) {Value = appointmentDto.AppointmentEndTime }
+                new SqlParameter("@AppointmentEndTime", SqlDbType.Time) {Value = appointmentDto.AppointmentEndTime },
+                new SqlParameter("@AppointmentDate", SqlDbType.DateTime) {Value = appointmentDto.AppointmentDate }
             };
 
             object obj = DataAccessHelper.ExecuteScalar(query, parameters);
@@ -389,26 +390,20 @@ namespace Data_Access
         {
             string query = @"DoPatientHasActive24HoursAppointment";
 
-            bool result = false;
             List<SqlParameter> parameters = new List<SqlParameter>()
             {
                 new SqlParameter("@patientId", SqlDbType.Int) {Value =  patientId},
                 new SqlParameter("@newAppointmentDate", SqlDbType.DateTime) {Value = newAppointmentDate}
             };
 
-            List<SqlParameter> outParameters = new List<SqlParameter>()
+            List<SqlParameter> outputParameters = new List<SqlParameter>()
             {
-                new SqlParameter("@output", SqlDbType.Int) {Direction = ParameterDirection.Output}
+                new SqlParameter("@output", SqlDbType.Int) { Direction = ParameterDirection.Output }
             };
 
-            DataAccessHelper.ExecuteNonQueryStoredProcedure<int>(query, parameters, outParameters);
+            DataAccessHelper.ExecuteNonQueryStoredProcedure<int>(query, outputParameters, parameters);
 
-            object obj = outParameters[0].Value;
-
-            if (obj != null && int.TryParse(obj.ToString(), out int hasConflict))
-                result = hasConflict > 0;
-
-            return result;
+            return (int)outputParameters[0].Value > 0;
         }
         public static bool PatientAlreadyHas2ActiveChronicAppointment(int patientId)
         {
