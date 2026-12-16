@@ -129,6 +129,9 @@ namespace ClinicSystem.People
         }
         private void RefreshDgv(Person person)
         {
+            if (person == null)
+                return;
+
             int targetIndex = CommonOperations.FindTargetIndexOfObj(People, "PersonId", person.PersonId);
             CommonOperations.UpdateAfterAdding(People, person, targetIndex);
         }

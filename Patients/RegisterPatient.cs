@@ -43,7 +43,7 @@ namespace ClinicSystem.Patients
 
         private void RecivePersonData(Person person)
         {
-            if (ValidationHelper.IsEmptyOrNull(person, "person info does not exists"))
+            if (ValidationHelper.IsEmptyOrNull(person))
             {
                 patient.PersonId = -1;
                 return;
