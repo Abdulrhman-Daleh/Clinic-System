@@ -149,7 +149,7 @@
             // label14
             // 
             this.label14.AutoSize = true;
-            this.label14.Location = new System.Drawing.Point(352, 166);
+            this.label14.Location = new System.Drawing.Point(398, 128);
             this.label14.Name = "label14";
             this.label14.Size = new System.Drawing.Size(122, 25);
             this.label14.TabIndex = 105;
@@ -158,7 +158,7 @@
             // pictureBox6
             // 
             this.pictureBox6.Image = global::ClinicSystem.Properties.Resources.money_32;
-            this.pictureBox6.Location = new System.Drawing.Point(306, 160);
+            this.pictureBox6.Location = new System.Drawing.Point(352, 122);
             this.pictureBox6.Name = "pictureBox6";
             this.pictureBox6.Size = new System.Drawing.Size(40, 37);
             this.pictureBox6.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
@@ -168,7 +168,7 @@
             // lblUnpaidfees
             // 
             this.lblUnpaidfees.AutoSize = true;
-            this.lblUnpaidfees.Location = new System.Drawing.Point(479, 168);
+            this.lblUnpaidfees.Location = new System.Drawing.Point(525, 130);
             this.lblUnpaidfees.Name = "lblUnpaidfees";
             this.lblUnpaidfees.Size = new System.Drawing.Size(0, 25);
             this.lblUnpaidfees.TabIndex = 103;

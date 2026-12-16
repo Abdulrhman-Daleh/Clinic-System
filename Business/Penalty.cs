@@ -63,7 +63,7 @@ namespace Business
 
             return pa;
         }
-        public Penalty CreatePenalty(Policy policy, Appointment appointment, EnAppointmentStatuses currentStatus)
+        public Penalty CreatePenalty(Policy policy, ref Appointment appointment, EnAppointmentStatuses currentStatus)
         {
             if (appointment.IsAppointmentOutDated())
             {

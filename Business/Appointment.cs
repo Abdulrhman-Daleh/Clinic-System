@@ -89,7 +89,7 @@ namespace Business
         private Penalty GetPenaltyToAppointment(Policy policy, Appointment appointment, EnAppointmentStatuses statusBeforeSave = 0)
         {
             Penalty peanlty = new Penalty();
-            return peanlty.CreatePenalty(policy, appointment, statusBeforeSave);
+            return peanlty.CreatePenalty(policy, ref appointment, statusBeforeSave);
         }
         private bool UpdateAppointment(Payment paymentInfo, Policy policy, EnAppointmentStatuses statusBeforeSave = 0)
         {
@@ -98,6 +98,7 @@ namespace Business
             PenaltyDto penalty = Penalty.ToDTO(GetPenaltyToAppointment(policy,
                 this, statusBeforeSave));
 
+            appointmentDto.AppointmentStatuses = this.AppointmentStatuses;
             return AppointmentData.UpdateAppointment(appointmentDto, payment, penalty) > 0;
         }
         private async Task<OperationResult> CheckSaveAccess()
@@ -470,7 +471,7 @@ namespace Business
                 return new OperationResult("Patient is attending in room treatment try again later.", "Not Allowed", false);
 
             if ((!AppointmentTypes.Equals(EnAppointmentTypes.ChronicCare))
-                && AppointmentData.DoesPatientHasActiveAppointment(PatientID, AppointmentDate))
+               && AppointmentData.DoesPatientHasActiveAppointment(PatientID, AppointmentDate))
                 return new OperationResult("Appointment type is not urgent and patient has an active appointment.", "Not Allowed", false);
 
             if (AppointmentTypes.Equals(EnAppointmentTypes.ChronicCare))
