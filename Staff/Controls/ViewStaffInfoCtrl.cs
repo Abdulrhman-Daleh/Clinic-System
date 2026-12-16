@@ -10,14 +10,14 @@ namespace ClinicSystem.Staff.Controls
         public ViewStaffInfoCtrl()
         {
             InitializeComponent();
-            LoadStaffInfo(null);
+            CommonOperations.SetUpDefaultControlsValue(new List<Control>() { lblFullName, lblHired, lblRoleTitle, lblUsername, lblStaffNumber, lblShift, lblRole, lblStatus }, "Not Set");
         }
 
         public void LoadStaffInfo(Business.Staff staffInfo)
         {
             LoadedStaff = staffInfo;
 
-            if (ValidationHelper.IsEmptyOrNull(staffInfo))
+            if (ValidationHelper.IsEmptyOrNull(staffInfo, "Staff is not found"))
             {
                 CommonOperations.SetUpDefaultControlsValue(new List<Control>() { lblFullName, lblHired, lblRoleTitle, lblUsername, lblStaffNumber, lblShift, lblRole, lblStatus }, "Not Set");
                 return;
