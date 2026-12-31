@@ -85,10 +85,7 @@ namespace ClinicSystem.People.Controls
         {
             await Find();
         }
-        private void txtFindBy_Validating(object sender, System.ComponentModel.CancelEventArgs e)
-        {
-            ValidationHelper.ValidateRequiredTextBox(txtFindBy, errors);
-        }
+
         private void cbFindBy_SelectedIndexChanged(object sender, EventArgs e)
         {
             ValidationHelper.ResetDefaultFilter(txtFindBy);

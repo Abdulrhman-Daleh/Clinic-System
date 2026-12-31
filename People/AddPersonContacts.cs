@@ -2,6 +2,7 @@
 using AppEnums.cs;
 using Business;
 using ClinicSystem.Helpers;
+using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
@@ -11,16 +12,18 @@ namespace ClinicSystem.People
     {
         private Person Person;
         private int personId;
+        private int contactId;
         public AddPersonContacts()
         {
             InitializeComponent();
             SetFormTextBasedMode("Add Person Contact", "Add Person Contact", "Add Contact");
         }
-        public AddPersonContacts(int personId)
+        public AddPersonContacts(int personId, int contactId = -1)
         {
             InitializeComponent();
             SetFormTextBasedMode("Add Person Contact", "Add Person Contact", "Add Contact");
             this.personId = personId;
+            this.contactId = contactId;
         }
         private async Task SetUpdate(int personId)
         {
@@ -31,6 +34,18 @@ namespace ClinicSystem.People
 
             findPersonCtrl1.AllowFind = false;
             findPersonCtrl1.RecivePersonInfo(Person);
+
+            if (contactId > 0)
+            {
+                PersonContact contact = Person.Contacts.Where(x => x.ContactId == contactId).FirstOrDefault();
+
+                if (contact != null)
+                {
+                    txtEmail.Text = contact.Email == "No Email" ? "" : contact.Email;
+                    txtPhoneNumber.Text = contact.PhoneNumber.ToString();
+                    cbContactType.SelectedIndex = (int)contact.ContactType;
+                }
+            }
         }
         private void RecivePersonInfo(Person person)
         {

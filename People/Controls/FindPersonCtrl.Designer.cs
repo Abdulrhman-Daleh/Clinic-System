@@ -84,7 +84,6 @@
             this.txtFindBy.Size = new System.Drawing.Size(150, 30);
             this.txtFindBy.TabIndex = 0;
             this.txtFindBy.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.txtFindBy_KeyPress);
-            this.txtFindBy.Validating += new System.ComponentModel.CancelEventHandler(this.txtFindBy_Validating);
             // 
             // label1
             // 

@@ -28,11 +28,16 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.lblRecords = new System.Windows.Forms.Label();
             this.dgvContact = new System.Windows.Forms.DataGridView();
+            this.cmsPeopleContacts = new System.Windows.Forms.ContextMenuStrip(this.components);
+            this.updatePersonToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.addPersonContactToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvContact)).BeginInit();
+            this.cmsPeopleContacts.SuspendLayout();
             this.SuspendLayout();
             // 
             // groupBox1
@@ -62,6 +67,7 @@
             this.dgvContact.AllowUserToOrderColumns = true;
             this.dgvContact.BackgroundColor = System.Drawing.Color.White;
             this.dgvContact.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvContact.ContextMenuStrip = this.cmsPeopleContacts;
             this.dgvContact.Location = new System.Drawing.Point(23, 28);
             this.dgvContact.Name = "dgvContact";
             this.dgvContact.ReadOnly = true;
@@ -69,6 +75,36 @@
             this.dgvContact.RowTemplate.Height = 24;
             this.dgvContact.Size = new System.Drawing.Size(640, 111);
             this.dgvContact.TabIndex = 0;
+            // 
+            // cmsPeopleContacts
+            // 
+            this.cmsPeopleContacts.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cmsPeopleContacts.ImageScalingSize = new System.Drawing.Size(20, 20);
+            this.cmsPeopleContacts.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.addPersonContactToolStripMenuItem,
+            this.updatePersonToolStripMenuItem});
+            this.cmsPeopleContacts.Name = "cmsPeople";
+            this.cmsPeopleContacts.RenderMode = System.Windows.Forms.ToolStripRenderMode.Professional;
+            this.cmsPeopleContacts.Size = new System.Drawing.Size(287, 108);
+            this.cmsPeopleContacts.Opening += new System.ComponentModel.CancelEventHandler(this.cmsPeopleContacts_Opening);
+            // 
+            // updatePersonToolStripMenuItem
+            // 
+            this.updatePersonToolStripMenuItem.Image = global::ClinicSystem.Properties.Resources.update_32;
+            this.updatePersonToolStripMenuItem.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
+            this.updatePersonToolStripMenuItem.Name = "updatePersonToolStripMenuItem";
+            this.updatePersonToolStripMenuItem.Size = new System.Drawing.Size(286, 38);
+            this.updatePersonToolStripMenuItem.Text = "Update Contact";
+            this.updatePersonToolStripMenuItem.Click += new System.EventHandler(this.updatePersonToolStripMenuItem_Click);
+            // 
+            // addPersonContactToolStripMenuItem
+            // 
+            this.addPersonContactToolStripMenuItem.Image = global::ClinicSystem.Properties.Resources.add_contact_32;
+            this.addPersonContactToolStripMenuItem.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
+            this.addPersonContactToolStripMenuItem.Name = "addPersonContactToolStripMenuItem";
+            this.addPersonContactToolStripMenuItem.Size = new System.Drawing.Size(286, 38);
+            this.addPersonContactToolStripMenuItem.Text = "Add Person Contact";
+            this.addPersonContactToolStripMenuItem.Click += new System.EventHandler(this.addPersonContactToolStripMenuItem_Click);
             // 
             // ViewPersonContacts
             // 
@@ -80,6 +116,7 @@
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvContact)).EndInit();
+            this.cmsPeopleContacts.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
@@ -89,5 +126,8 @@
         private System.Windows.Forms.GroupBox groupBox1;
         private System.Windows.Forms.DataGridView dgvContact;
         private System.Windows.Forms.Label lblRecords;
+        private System.Windows.Forms.ContextMenuStrip cmsPeopleContacts;
+        private System.Windows.Forms.ToolStripMenuItem addPersonContactToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem updatePersonToolStripMenuItem;
     }
 }
