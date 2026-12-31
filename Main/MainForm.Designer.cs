@@ -53,6 +53,7 @@
             this.myLabQueueToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.billingToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.viewPaymentsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.managePenaltiesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.administrationToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.policiesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.insurancesToolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
@@ -61,7 +62,6 @@
             this.viewCurrentRecordToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.viewCurrentRecordStaffToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
-            this.managePenaltiesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.MSOperations.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
@@ -318,9 +318,18 @@
             this.viewPaymentsToolStripMenuItem.Image = global::ClinicSystem.Properties.Resources.money_bag_32;
             this.viewPaymentsToolStripMenuItem.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.viewPaymentsToolStripMenuItem.Name = "viewPaymentsToolStripMenuItem";
-            this.viewPaymentsToolStripMenuItem.Size = new System.Drawing.Size(254, 38);
+            this.viewPaymentsToolStripMenuItem.Size = new System.Drawing.Size(277, 38);
             this.viewPaymentsToolStripMenuItem.Text = "View Payments";
             this.viewPaymentsToolStripMenuItem.Click += new System.EventHandler(this.viewPaymentsToolStripMenuItem_Click);
+            // 
+            // managePenaltiesToolStripMenuItem
+            // 
+            this.managePenaltiesToolStripMenuItem.Image = global::ClinicSystem.Properties.Resources.warning_32;
+            this.managePenaltiesToolStripMenuItem.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
+            this.managePenaltiesToolStripMenuItem.Name = "managePenaltiesToolStripMenuItem";
+            this.managePenaltiesToolStripMenuItem.Size = new System.Drawing.Size(277, 38);
+            this.managePenaltiesToolStripMenuItem.Text = "Manage Penalties";
+            this.managePenaltiesToolStripMenuItem.Click += new System.EventHandler(this.managePenaltiesToolStripMenuItem_Click);
             // 
             // administrationToolStripMenuItem
             // 
@@ -400,15 +409,6 @@
             this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             this.pictureBox1.TabIndex = 1;
             this.pictureBox1.TabStop = false;
-            // 
-            // managePenaltiesToolStripMenuItem
-            // 
-            this.managePenaltiesToolStripMenuItem.Image = global::ClinicSystem.Properties.Resources.warning_32;
-            this.managePenaltiesToolStripMenuItem.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
-            this.managePenaltiesToolStripMenuItem.Name = "managePenaltiesToolStripMenuItem";
-            this.managePenaltiesToolStripMenuItem.Size = new System.Drawing.Size(277, 38);
-            this.managePenaltiesToolStripMenuItem.Text = "Manage Penalties";
-            this.managePenaltiesToolStripMenuItem.Click += new System.EventHandler(this.managePenaltiesToolStripMenuItem_Click);
             // 
             // MainForm
             // 
