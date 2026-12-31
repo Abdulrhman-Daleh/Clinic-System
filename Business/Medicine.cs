@@ -24,7 +24,7 @@ namespace Business
         {
             BindingList<string> list = new BindingList<string>();
 
-            if (!Util.CanAccessForm(EnRole.Owner).IsSuccess)
+            if (!Util.CanAccessForm(EnRole.Owner, EnRole.Doctor).IsSuccess)
                 return list;
 
             foreach (var s in await MedicineData.GetMedicineStrengthUnits())
@@ -36,7 +36,7 @@ namespace Business
         {
             BindingList<string> list = new BindingList<string>();
 
-            if (!Util.CanAccessForm(EnRole.Owner).IsSuccess)
+            if (!Util.CanAccessForm(EnRole.Owner, EnRole.Doctor).IsSuccess)
                 return list;
 
             foreach (var s in await MedicineData.GetMedicineDosageForms())

@@ -81,7 +81,7 @@ namespace ClinicSystem.Medicine
         }
         private void ManageMedicines_Load(object sender, EventArgs e)
         {
-            if (!ValidationHelper.CheckAccess(EnRole.Owner))
+            if (!ValidationHelper.CheckAccess(EnRole.Owner, EnRole.Doctor))
             {
                 Close();
                 return;
@@ -114,7 +114,7 @@ namespace ClinicSystem.Medicine
         }
         private void addNewMedicineToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            if (!ValidationHelper.CheckAccess(EnRole.Owner))
+            if (!ValidationHelper.CheckAccess(EnRole.Owner, EnRole.Doctor))
                 return;
 
             AddUpdateMedicine addMedicine = new AddUpdateMedicine();
@@ -124,7 +124,7 @@ namespace ClinicSystem.Medicine
         }
         private void updateMedicineToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            if (!ValidationHelper.CheckAccess(EnRole.Owner))
+            if (!ValidationHelper.CheckAccess(EnRole.Owner, EnRole.Doctor))
                 return;
 
             if (ValidationHelper.IsDgvEmptyOrNull(dgvMedicines))
@@ -141,7 +141,7 @@ namespace ClinicSystem.Medicine
         private void dgvMedicines_CellDoubleClick(
             object sender, DataGridViewCellEventArgs e)
         {
-            if (!ValidationHelper.CheckAccess(EnRole.Owner))
+            if (!ValidationHelper.CheckAccess(EnRole.Owner, EnRole.Doctor))
                 return;
 
             if (ValidationHelper.IsDgvEmptyOrNull(dgvMedicines))
