@@ -31,7 +31,7 @@ namespace ClinicSystem.Login
                 chkRememberMe.Checked = false;
             }
 
-            txtPassword.Text = "Receptionist1234@";
+            txtPassword.Text = "Admin12345@";
             txtUsername.Focus();
             ChkShowPassword.Checked = false;
 
