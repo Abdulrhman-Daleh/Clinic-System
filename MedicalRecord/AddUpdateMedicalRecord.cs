@@ -39,7 +39,6 @@ namespace ClinicSystem.MedicalRecord
                 "Update");
 
             findPatientCtrl1.AllowedFind = false;
-            findPatientCtrl1.LoadPatientInfo(medicalRecord.PatientID);
             findPatientCtrl1.SendPatient += RecivePatientData;
         }
 
@@ -187,14 +186,19 @@ namespace ClinicSystem.MedicalRecord
                 "Special Care"
             });
 
+
+            if (MedicalRecordID > 0)
+            {
+                medicalRecord = await Business.MedicalRecord.FindMedicalRecordByID(MedicalRecordID);
+
+                if (ValidationHelper.IsEmptyOrNull(medicalRecord, "Medical record is not found"))
+                    return;
+            }
+
             SetComboBoxValue(cbSocialStatus, medicalRecord.SocialStatus);
             SetComboBoxValue(cbClassification, medicalRecord.Classification);
-
-            medicalRecord = await Business.MedicalRecord.FindMedicalRecordByID(MedicalRecordID);
-
-            if (ValidationHelper.IsEmptyOrNull(medicalRecord, "Medical record is not found"))
-                return;
-
+            dtpMedicationUntil.Value = medicalRecord.CreatedDate;
+            findPatientCtrl1.LoadPatientInfo(medicalRecord.PatientID);
             SetControls(medicalRecord.MedicalRecordID);
         }
 
