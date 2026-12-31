@@ -320,11 +320,10 @@ namespace Business
                 "Valid",
                 true);
         }
-        public bool NoOverlapWithLastAppointment()
+        public bool OverlapWithAppointment()
         {
-            return AppointmentData.NoOverlapWithLastAppointment(ToDto(this));
+            return AppointmentData.OverlapWithAppointment(ToDto(this));
         }
-
         private OperationResult ValidateNoPendingLabTest()
         {
             if (LabTest.DoesPatientHasPendingLabTest(PatientID) && AppointmentTypes != EnAppointmentTypes.ChronicCare)
@@ -455,7 +454,7 @@ namespace Business
                 return new OperationResult("Appointment is outdated. Rescheduling only works on active appointments.", "Invalid", false);
 
 
-            if (!NoOverlapWithLastAppointment())
+            if (OverlapWithAppointment())
                 return new OperationResult("Staff already has an appointment during this time.", "Appointment Conflict", false);
 
             return new OperationResult("Appointment information is valid to save.", "Valid", true);

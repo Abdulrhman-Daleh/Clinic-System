@@ -90,9 +90,9 @@ namespace Data_Access
 
             return types;
         }
-        public static bool NoOverlapWithLastAppointment(AppointmentDto appointmentDto)
+        public static bool OverlapWithAppointment(AppointmentDto appointmentDto)
         {
-            string spName = "NoOverlapWithLastAppointment";
+            string spName = "OverlapWithAppointment";
 
             List<SqlParameter> parameters = new List<SqlParameter>()
             {
@@ -104,7 +104,7 @@ namespace Data_Access
 
             SqlParameter returnValue = new SqlParameter("@Value", SqlDbType.Int)
             {
-                Direction = ParameterDirection.ReturnValue
+                Direction = ParameterDirection.Output
             };
 
             DataAccessHelper.ExecuteNonQueryStoredProcedure<int>(spName, parameters, new List<SqlParameter>() { returnValue });
