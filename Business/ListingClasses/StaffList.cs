@@ -71,7 +71,7 @@ namespace Business
         }
         public static async Task<StaffList> FindStaffById(int staffId)
         {
-            if (!Util.CanAccessForm(EnRole.Owner).IsSuccess)
+            if (!Util.CanAccessForm(EnRole.Owner, EnRole.Receptionist).IsSuccess)
                 return null;
 
             return FromDto(await StaffData.FindStaffByIdList(staffId));

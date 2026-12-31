@@ -47,7 +47,7 @@ namespace ClinicSystem.Staff
         }
         private void addNewStaffToolStripMenuItem_Click(object sender, System.EventArgs e)
         {
-            if (!ValidationHelper.CheckAccess(EnRole.Owner))
+            if (!ValidationHelper.CheckAccess(EnRole.Owner, EnRole.Receptionist))
                 return;
 
             AddUpdateStaff addStaff = new AddUpdateStaff();
@@ -56,7 +56,7 @@ namespace ClinicSystem.Staff
         }
         private void updateStaffToolStripMenuItem_Click(object sender, System.EventArgs e)
         {
-            if (!ValidationHelper.CheckAccess(EnRole.Owner))
+            if (!ValidationHelper.CheckAccess(EnRole.Owner, EnRole.Receptionist))
                 return;
 
             int staffId = (int)dgvStaff.CurrentRow.Cells["StaffID"].Value;
@@ -67,7 +67,7 @@ namespace ClinicSystem.Staff
         }
         private void viewStaffToolStripMenuItem_Click(object sender, System.EventArgs e)
         {
-            if (!ValidationHelper.CheckAccess(EnRole.Owner))
+            if (!ValidationHelper.CheckAccess(EnRole.Owner, EnRole.Receptionist))
                 return;
 
             int staffId = (int)dgvStaff.CurrentRow.Cells["StaffID"].Value;
@@ -105,7 +105,7 @@ namespace ClinicSystem.Staff
         }
         private void ManageStaff_Load(object sender, System.EventArgs e)
         {
-            if (!ValidationHelper.CheckAccess(EnRole.Owner))
+            if (!ValidationHelper.CheckAccess(EnRole.Owner, EnRole.Receptionist))
             {
                 Close();
                 return;

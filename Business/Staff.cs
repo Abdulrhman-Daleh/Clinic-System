@@ -20,6 +20,7 @@ namespace Business
         public DateTime HireDate { get; set; }
         public bool IsActive { get; set; }
         public Schedule Schedule { get; set; }
+        private EnRole originalFirstRole { get; set; }
         private static StaffDto ToDto(Staff staff)
         {
             return new StaffDto()
@@ -56,6 +57,7 @@ namespace Business
                 Firstname = staffDto.Firstname,
                 Lastname = staffDto.Lastname,
                 Gender = staffDto.Gender == 'M' ? EnGender.Male : EnGender.Female,
+                originalFirstRole = staffDto.Role
             };
 
             staff.Schedule = await Schedule.FindScheduleByID(staffDto.ScheduleId);
@@ -72,7 +74,7 @@ namespace Business
                 return new OperationResult("You must be logged in to manage staff.", "Access Denied", false);
             }
 
-            return Util.CanAccessForm(EnRole.Owner);
+            return Util.CanAccessForm(EnRole.Owner, EnRole.Receptionist);
         }
         public Staff()
         {
@@ -235,6 +237,9 @@ namespace Business
         }
         private OperationResult IsStaffValidToSave()
         {
+            if (Role != originalFirstRole && _mode == EnMode.Update)
+                return new OperationResult("A staff can't change his role so a doctor can't come an owner or other roles", "Not Allowed", false);
+
             if (Util.IsRequired(Username) &&
                 Util.IsRequired(HashedPassword) &&
                 Util.IsValidId(ScheduleId) &&

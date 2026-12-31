@@ -102,6 +102,7 @@ namespace ClinicSystem.Staff
                 if (ValidationHelper.IsEmptyOrNull(staff, "Staff is not found"))
                     return;
 
+                cbRoles.Enabled = false;
                 SetControls(staff.StaffId, staff.StaffNumber, staff.Username, "Not Allowed To Show");
                 SetFormTextBasedMode("Update staff", "Update Staff", "Update");
                 findPersonCtrl1.AllowFind = false;

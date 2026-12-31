@@ -48,7 +48,7 @@ namespace ClinicSystem
 
         private void addNewStaffToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            if (!ValidationHelper.CheckAccess(EnRole.Owner))
+            if (!ValidationHelper.CheckAccess(EnRole.Owner, EnRole.Receptionist))
                 return;
 
             AddUpdateStaff addStaff = new AddUpdateStaff();
@@ -66,7 +66,7 @@ namespace ClinicSystem
 
         private void updateStaffToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            if (!ValidationHelper.CheckAccess(EnRole.Owner))
+            if (!ValidationHelper.CheckAccess(EnRole.Owner, EnRole.Receptionist))
                 return;
 
             ViewStaffInfo viewStaff = new ViewStaffInfo();
@@ -75,7 +75,7 @@ namespace ClinicSystem
 
         private void manageStaffToolStripMenuItem1_Click(object sender, EventArgs e)
         {
-            if (!ValidationHelper.CheckAccess(EnRole.Owner))
+            if (!ValidationHelper.CheckAccess(EnRole.Owner, EnRole.Receptionist))
                 return;
 
             ManageStaff manageStaff = new ManageStaff();
