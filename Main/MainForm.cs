@@ -189,7 +189,7 @@ namespace ClinicSystem
 
         private void manageMedicinesToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            if (!ValidationHelper.CheckAccess(EnRole.Owner))
+            if (!ValidationHelper.CheckAccess(EnRole.Owner, EnRole.Doctor))
                 return;
 
             ManageMedicines manageMedicines = new ManageMedicines();
