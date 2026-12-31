@@ -83,10 +83,6 @@ namespace Data_Access
                 {
                     Value = labTestDto.TestName
                 },
-                new SqlParameter("@RequestDate", SqlDbType.DateTime)
-                {
-                    Value = labTestDto.RequestDate
-                },
                 new SqlParameter("@PerformDate", SqlDbType.DateTime)
                  {
                      Value = labTestDto.PerformDate == null

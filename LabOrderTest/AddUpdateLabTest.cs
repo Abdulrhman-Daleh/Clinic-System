@@ -28,9 +28,6 @@ namespace ClinicSystem.LabOrderTest
         public event SendTestInfoOnSave OnSave;
         private void ReciveStaffInfo(Business.Staff staff)
         {
-            if (ValidationHelper.IsEmptyOrNull(staff, "Staff is not found"))
-                return;
-
             if (staff.Role != EnRole.Nurse)
             {
                 errors.SetError(findStaffCtrl1, "Selected staff is not a nurse.");
