@@ -31,8 +31,11 @@ namespace ClinicSystem.Medicine.Prescription
 
             await viewAppointmentInfoCtrl1.LoadUpAppointmentInfo(appointmentId);
 
+            lblTotal.Text = "[$$$]";
             viewPersonInfoCtrl1.SetData(Appointment.Patient);
             viewStaffInfoCtrl1.LoadStaffInfo(Appointment.Staff);
+            dtpExpirationDate.MinDate = DateTime.Now;
+            dtpExpirationDate.MaxDate = DateTime.Now.AddMonths(1);
         }
         private void btnCancel_Click(object sender, System.EventArgs e) => Close();
         private void lnkAddItem_LinkClicked(object sender, System.Windows.Forms.LinkLabelLinkClickedEventArgs e)

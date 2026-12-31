@@ -267,6 +267,9 @@ namespace Business
                     "Invalid",
                     false);
 
+            if (ExpirationDate <= DateTime.Now.AddDays(1))
+                return new OperationResult("Expiration date must be more then 1 day", "Short Expiration", false);
+
             if (Util.IsValidId(AppointmentID) &&
                 TotalPrice >= 0 &&
                 ExpirationDate > WriteDate)

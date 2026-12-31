@@ -56,7 +56,7 @@
             this.viewAppointmentInfoCtrl1.Font = new System.Drawing.Font("Microsoft Sans Serif", 20F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.viewAppointmentInfoCtrl1.Location = new System.Drawing.Point(747, 7);
             this.viewAppointmentInfoCtrl1.Name = "viewAppointmentInfoCtrl1";
-            this.viewAppointmentInfoCtrl1.Size = new System.Drawing.Size(619, 556);
+            this.viewAppointmentInfoCtrl1.Size = new System.Drawing.Size(654, 556);
             this.viewAppointmentInfoCtrl1.TabIndex = 17;
             // 
             // lblPrescriptionId
