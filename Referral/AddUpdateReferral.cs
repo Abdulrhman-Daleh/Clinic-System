@@ -73,6 +73,9 @@ namespace ClinicSystem.Referral
 
         private async void AddUpdateReferral_Load(object sender, EventArgs e)
         {
+            if (!ValidationHelper.CheckAccess(EnRole.Doctor))
+                return;
+
             await SetUpForm(AppointmentId, Mode);
             SetPage();
         }
