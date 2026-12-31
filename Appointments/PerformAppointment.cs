@@ -29,17 +29,17 @@ namespace ClinicSystem.Appointments
             findPolicyInfo1.SendPolicy += FindPolicyInfo1_SendPolicy;
         }
 
-        private Policy policy = null;
+        private Policy foundpolicy = null;
         private void FindPolicyInfo1_SendPolicy(Policy policy)
         {
-            this.policy = policy;
+            this.foundpolicy = policy;
         }
 
         public delegate void SendAppointmentInfo(Appointment appointment);
         public event SendAppointmentInfo OnSave;
         private async void PerformAppointment_Load(object sender, System.EventArgs e)
         {
-            if (!ValidationHelper.CheckAccess(EnRole.Doctor))
+            if (!ValidationHelper.CheckAccess(EnRole.Doctor, EnRole.Receptionist))
             {
                 Close();
                 return;
@@ -137,7 +137,7 @@ namespace ClinicSystem.Appointments
         }
         private void lnkViewMedicalRecord_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-            if (!ValidationHelper.CheckAccess(EnRole.Doctor))
+            if (!ValidationHelper.CheckAccess(EnRole.Doctor, EnRole.Nurse))
                 return;
 
             if (MedicalRecord == null)
@@ -148,7 +148,7 @@ namespace ClinicSystem.Appointments
         }
         private void lnkViewInsurance_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-            if (!ValidationHelper.CheckAccess(EnRole.Doctor))
+            if (!ValidationHelper.CheckAccess(EnRole.Doctor, EnRole.Receptionist))
                 return;
 
             if (Insurance == null)
@@ -173,7 +173,7 @@ namespace ClinicSystem.Appointments
         private void ReciveNotifyOnNoteSave() => lnkSOAPNote.Enabled = false;
         private async void btnSave_Click(object sender, System.EventArgs e)
         {
-            if (!ValidationHelper.CheckAccess(EnRole.Doctor))
+            if (!ValidationHelper.CheckAccess(EnRole.Doctor, EnRole.Receptionist))
                 return;
 
             if (Appointment == null)
@@ -182,7 +182,7 @@ namespace ClinicSystem.Appointments
             var currentStatus = Appointment.AppointmentStatuses;
             Appointment.AppointmentStatuses = EnAppointmentStatuses.Completed;
 
-            OperationResult result = await Appointment.Save(addedPayment, policy, currentStatus);
+            OperationResult result = await Appointment.Save(addedPayment, foundpolicy, currentStatus);
             MessageBox.Show(result.Message, result.Title, MessageBoxButtons.OK, result.IsSuccess ? MessageBoxIcon.Information : MessageBoxIcon.Error);
 
             if (!result.IsSuccess)
@@ -217,6 +217,9 @@ namespace ClinicSystem.Appointments
         }
         private void lnkRefer_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
+            if (!ValidationHelper.CheckAccess(EnRole.Doctor))
+                return;
+
             AddUpdateReferral addRef = new AddUpdateReferral(Appointment.AppointmentID, EnMode.Add);
             addRef.OnSave += ReciveRefInfo;
             addRef.ShowDialog();

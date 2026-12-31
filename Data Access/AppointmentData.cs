@@ -58,11 +58,11 @@ namespace Data_Access
                 new SqlParameter("@PenaltyId", SqlDbType.Int) {Value = paymentDto.PenaltyID ?? (object)DBNull.Value },
                 new SqlParameter("@ProccessById", SqlDbType.Int) {Value = paymentDto.ProccessByID },
                 new SqlParameter("@PaymentAmount", SqlDbType.Decimal) {Value = paymentDto.PaymentAmount },
-                new SqlParameter("@penaltyAppointmentId", SqlDbType.Int) {Value = penalty.AppointmentID  },
-                new SqlParameter("@PenaltyStatusID", SqlDbType.Int) {Value = penalty.PenaltyStatus },
-                new SqlParameter("@PenaltyAmount", SqlDbType.Decimal) {Value = penalty.PenaltyAmount },
+                new SqlParameter("@penaltyAppointmentId", SqlDbType.Int) {Value = penalty.AppointmentID <= 0 ? (object)DBNull.Value : penalty.AppointmentID },
+                new SqlParameter("@PenaltyStatusID", SqlDbType.Int) {Value = penalty.PenaltyStatus <= 0 ? (object)DBNull.Value : penalty.PenaltyStatus },
+                new SqlParameter("@PenaltyAmount", SqlDbType.Decimal) {Value = penalty.PenaltyAmount <= 0 ?(object) DBNull.Value : penalty.PenaltyAmount },
                 new SqlParameter("@PolicyID", SqlDbType.Int) {Value = penalty.PolicyID <= 0 ? (object)DBNull.Value : penalty.PolicyID },
-                new SqlParameter("@PenaltyDueDate", SqlDbType.DateTime) {Value = penalty.PenaltyDueDate == DateTime.MinValue ? (object)DBNull.Value :  penalty.PenaltyDueDate},
+                new SqlParameter("@PenaltyDueDate", SqlDbType.DateTime) {Value = penalty.PenaltyDueDate == DateTime.MinValue ? DateTime.Now : penalty.PenaltyDueDate},
                 new SqlParameter("@PenaltyClosedDate", SqlDbType.DateTime) {Value = penalty.PenaltyClosedDate ?? (object)DBNull.Value}
             };
 
@@ -196,20 +196,18 @@ namespace Data_Access
                 AppointmentEndTime = reader.GetDateTime(reader.GetOrdinal("AppointmentEndTime")).TimeOfDay
             };
         }
-        public static async Task<AppointmentDto> FindAppointmentByID(int appointmentId, int staffId)
+        public static async Task<AppointmentDto> FindAppointment(int appointmentId)
         {
             string query = @"select AppointmentID, PatientID, StaffID, appo.AppointmentStatusID, aStatus.AppointmentStatusText, appo.AppointmentTypeID,
             appoType.AppointmentTypeText, AppointmentDate,
             AppointmentTime, AppointmentEndTime from Appointments as appo inner join AppointmentStatuses as aStatus on 
             appo.AppointmentStatusID = aStatus.AppointmentStatusID inner join AppointmentTypes as appoType on appoType.AppointmentTypeID
             = appo.AppointmentTypeID
-            where AppointmentID = @AppointmentId and StaffID = @StaffId";
+            where AppointmentID = @AppointmentId";
 
             List<SqlParameter> parameters = new List<SqlParameter>()
             {
-                new SqlParameter("@AppointmentId", SqlDbType.Int) {Value =  appointmentId},
-                new SqlParameter("@StaffId", SqlDbType.Int) {Value =  staffId}
-
+                new SqlParameter("@AppointmentId", SqlDbType.Int) {Value =  appointmentId}
             };
 
             return await DataAccessHelper.ExecuteOneObject(query, parameters, AppointmentDtoMapper);

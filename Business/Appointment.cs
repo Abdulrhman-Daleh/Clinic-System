@@ -98,6 +98,7 @@ namespace Business
             PenaltyDto penalty = Penalty.ToDTO(GetPenaltyToAppointment(policy,
                 this, statusBeforeSave));
 
+            penalty.PolicyID = policy.PolicyID;
             appointmentDto.AppointmentStatuses = this.AppointmentStatuses;
             return AppointmentData.UpdateAppointment(appointmentDto, payment, penalty) > 0;
         }
@@ -116,51 +117,24 @@ namespace Business
                     false);
             }
 
-            if (currentStaff.Role == EnRole.Receptionist ||
-                currentStaff.Role == EnRole.Owner)
+            if (currentStaff.Role == EnRole.Doctor)
             {
-                OperationResult result = Util.CanAccessForm(
-                    EnRole.Receptionist,
-                    EnRole.Owner);
-
-                if (!result.IsSuccess)
-                    return result;
-
-                if (AppointmentStatuses == EnAppointmentStatuses.Completed)
+                if (AppointmentStatuses == EnAppointmentStatuses.Completed && currentStaff.StaffId != StaffID)
                 {
                     return new OperationResult(
-                        "Only the assigned doctor can complete an appointment.",
-                        "Access Denied",
-                        false);
-                }
-
-                return result;
-            }
-
-            if (currentStaff.Role != EnRole.Doctor)
-            {
-                return new OperationResult(
-                    "You do not have permission to modify appointments.",
+                    "You are not authorized to modify this appointment.",
                     "Access Denied",
                     false);
+                }
             }
 
-            AppointmentDto existingAppointment =
-                await AppointmentData.FindAppointmentByID(AppointmentID, Global.CurrentLoggedInStaff.StaffId);
+            AppointmentDto existingAppointment = await AppointmentData.FindAppointment(AppointmentID);
 
             if (existingAppointment == null)
             {
                 return new OperationResult(
                     "Appointment does not exist.",
                     "Not Found",
-                    false);
-            }
-
-            if (existingAppointment.StaffID != currentStaff.StaffId)
-            {
-                return new OperationResult(
-                    "You are not authorized to modify this appointment.",
-                    "Access Denied",
                     false);
             }
 
@@ -178,14 +152,13 @@ namespace Business
             // They cannot change the patient, assigned staff, type, date, or time.
 
             if (PatientID != existingAppointment.PatientID ||
-                StaffID != existingAppointment.StaffID ||
                 AppointmentTypes != existingAppointment.AppointmentTypes ||
                 AppointmentDate != existingAppointment.AppointmentDate ||
                 AppointmentTime != existingAppointment.AppointmentTime ||
                 AppointmentEndTime != existingAppointment.AppointmentEndTime)
             {
                 return new OperationResult(
-                    "Doctors can only complete their assigned appointments.",
+                    "Can't change appointmnet fixed details like patientId, AppointmentType etc...",
                     "Access Denied",
                     false);
             }
@@ -208,8 +181,7 @@ namespace Business
             // Completing an appointment does not require checking
             // schedule availability or staff activation again.
 
-            if (_mode == EnMode.Update &&
-                currentStaff.Role == EnRole.Doctor)
+            if (_mode == EnMode.Update)
             {
                 result = IsAppointmentValidToComplete();
 
@@ -225,6 +197,7 @@ namespace Business
                     {
                         if (policy == null)
                             return new OperationResult("No policy was selected", "No Policy", false);
+                        else
 
                         if (paymentInfo == null)
                             return new OperationResult("No payment was added", "Not allowed", false);
@@ -347,7 +320,7 @@ namespace Business
             }
             else
             {
-                appointmentDto = await AppointmentData.FindAppointmentByID(appointmentId, Global.CurrentLoggedInStaff.StaffId);
+                appointmentDto = await AppointmentData.FindAppointment(appointmentId);
 
                 if (appointmentDto == null)
                     return null;

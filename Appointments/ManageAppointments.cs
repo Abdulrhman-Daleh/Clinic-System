@@ -193,7 +193,7 @@ namespace ClinicSystem.Appointments
         }
         private void goToAppointmentToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            if (!ValidationHelper.CheckAccess(EnRole.Doctor))
+            if (!ValidationHelper.CheckAccess(EnRole.Doctor, EnRole.Receptionist))
                 return;
 
             if (ValidationHelper.IsDgvEmptyOrNull(dgvAppointments))
